@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>rap i trap</title>
+	<link rel="stylesheet" href="styling.css" />
+</head>
+<body>
+	<a id="top"></a>
+	<div id="wrapper">
+		<header>
+			<h1>Czym jest rap i trap?</h1>
+		</header>
+		<section id="project">
+			<h2>Rap</h2>
+			<p>
+				Rap to gatunek muzyczny wywodzący się z kultury hip-hopowej, w którym najważniejsze są słowa oraz sposób ich rytmicznego wypowiadania do podkładu muzycznego. Rap opiera się na rymach, rytmie i tzw. flow, czyli charakterystycznym sposobie prowadzenia tekstu. Często porusza tematy związane z codziennym życiem, emocjami, doświadczeniami, problemami społecznymi czy rywalizacją słowną. Podkład muzyczny może być różnorodny, od sampli po bardziej rozbudowane aranżacje, ale to warstwa tekstowa zazwyczaj dominuje.
+			</p>
+			<h2>Przyklad rapowego beatu</h2>
+			<audio id="rap" src="dzwiek/rap.wav"></audio>
+			<button class="primary_btn" id="rap_toggler" onclick="toggleRap()">Kliknij, aby odtworzyć/zatrzymać</button>
+			<h2>Trap</h2>
+			<p>
+				Trap natomiast jest podgatunkiem rapu, który powstał w południowych Stanach Zjednoczonych, a jego nazwa pochodzi od slangu określającego miejsca związane z nielegalnymi interesami. Cechuje się charakterystycznym brzmieniem: mocnym basem, szybkim rytmem hi-hatów i często mroczną, minimalistyczną melodią. W trapie większy nacisk kładzie się na klimat i brzmienie niż na złożone teksty, często pojawia się też autotune oraz melodyjne, śpiewane fragmenty.
+			</p>
+			<h2>Przyklad trapowego beatu</h2>
+			<audio id="trap" src="dzwiek/trap.wav"></audio>
+			<button class="primary_btn" id="trap_toggler" onclick="toggleTrap()">Kliknij, aby odtworzyć/zatrzymać</button>
+		</section>
+	</div>
+	<section id="interactive-zone" style="margin-top: 50px; border-top: 1px solid #444; padding-top: 20px;">
+			
+			<div id="user-greeting">
+				<h3>Personalizacja</h3>
+				<input type="text" id="username-input" placeholder="Podaj swoje imię">
+				<button class="primary_btn" id="save-name-btn">Zapamiętaj mnie</button>
+				<p id="greeting-msg"></p>
+			</div>
+
+			<h3>Zapisz się na Rap-Newsletter</h3>
+			<form action="odbierz.php" method="POST">
+				<label for="email"> Twój email:</label><br>
+				<input type="email" id="email" name="email" required placeholder="ziomek@example.com"><br><br>
+				
+				<label for="gatunek">Ulubiony gatunek:</label>
+				<select name="gatunek" id="gatunek">
+					<option value="rap">Klasyczny Rap</option>
+					<option value="trap">Trap</option>
+				</select><br><br>
+
+				<button type="submit" class="primary_btn">Wyślij (Test formularza)</button>
+			</form>
+			<p style="font-size: 0.8rem; color: #888;">*Kliknięcie wyśle dane do nieistniejącego pliku odbierz.php - sprawdź zakładkę Network!</p>
+
+			<h3>Twoja playlista (Dodaj utwór)</h3>
+			<input type="text" id="song-input" placeholder="Np. Travis Scott - Goosebumps">
+			<button class="primary_btn" id="add-song-btn">Dodaj do listy</button>
+			
+			<ul id="song-list" style="margin-top: 20px;">
+				<li>Przykładowy utwór: Eminem - Lose Yourself</li>
+			</ul>
+
+		</section>
+	<script src="tech.js" ></script>
+</body>
+</html>
+<footer>
+	Made by Pawel Lipiak, informations shown were created with AI 
+</footer>
+

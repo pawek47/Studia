@@ -1,0 +1,58 @@
+/* From Uiverse.io by ShrinilDhorda */
+.primary_btn {
+    font-size: 1.2rem;
+    padding: 1rem 2.5rem;
+    border: none;
+    outline: none;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    background-color: rgb(14, 14, 26);
+    color: rgb(234, 234, 234);
+    font-weight: 700;
+    transition: 0.6s;
+    box-shadow: 0px 0px 60px #1f4c65;
+    -webkit-box-reflect: below 10px linear-gradient(to bottom, rgba(0,0,0,0.0), rgba(0,0,0,0.4));
+    margin: 40px 0 80px 0;
+}
+
+    .primary_btn:active {
+        scale: 0.92;
+    }
+
+    .primary_btn:hover {
+        background: rgb(2,29,78);
+        background: linear-gradient(270deg, rgba(2, 29, 78, 0.681) 0%, rgba(31, 215, 232, 0.873) 60%);
+        color: rgb(4, 4, 38);
+    }
+body {
+  /* Ciemne tło (np. ciemny grafit) */
+  background-color: #1e1e1e;
+  
+  /* Domyślny kolor tekstu na jasnoszary dla kontrastu */
+  color: #e0e0e0;
+  
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 25px;
+}
+
+/* Upewnij się, że nagłówki też są jasne */
+h3 {
+  color: #ffffff; /* Czysta biel dla nagłówków */
+}
+header {
+  background-color: #111; /* Prawie czarny */
+  color: #fff;            /* Biały tekst */
+  text-align: center;     /* Wyśrodkowanie */
+  padding: 40px 20px;     /* Dużo miejsca wokół tekstu */
+  border-bottom: 4px solid #444; /* Ozdobna linia na dole */
+}
+
+h1 {
+  margin: 0;
+  font-family: 'Arial Black', sans-serif; /* Gruba czcionka */
+  text-transform: uppercase; /* Wszystkie litery duże */
+  letter-spacing: 2px;       /* Rozstrzelenie liter */
+  font-size: 2.5em;
+}

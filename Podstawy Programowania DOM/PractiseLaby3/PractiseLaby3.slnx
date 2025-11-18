@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="PractiseLaby3/PractiseLaby3.vcxproj" Id="7a47fd39-469b-4c79-88d4-b12d612ef3a3" />
+</Solution>

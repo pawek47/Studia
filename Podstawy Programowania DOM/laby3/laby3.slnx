@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="laby3/laby3.vcxproj" Id="f61b7c6f-e5e6-4ffe-978e-b7054b434864" />
+</Solution>
