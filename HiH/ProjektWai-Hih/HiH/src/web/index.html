@@ -11,11 +11,9 @@
 
 	<noscript>
 		<style>
-			/* Ukrywamy elementy, które nie działają bez JS */
 			.js-control, #add-song-btn, #save-name-btn, #username-input, #song-input { 
 				display: none !important; 
 			}
-			/* Ostrzeżenie dla użytkownika */
 			.no-js-alert {
 				display: block !important;
 				background-color: #aa0000;
@@ -97,7 +95,7 @@
 
 				<button type="submit" class="primary_btn">Wyślij (Test formularza)</button>
 			</form>
-			<p style="font-size: 0.8rem; color: #888;">*Kliknięcie wyśle dane do nieistniejącego pliku odbierz.php - sprawdź zakładkę Network!</p>
+			<p style="font-size: 0.8rem; color: #888;"></p>
 
 			<h3>Twoja playlista (Dodaj utwór)</h3>
 			<input type="text" id="song-input" placeholder="Np. Travis Scott - Goosebumps">
@@ -108,18 +106,18 @@
 			</ul>
 
 			<div id="gallery-container" style="margin-top: 40px; border-top: 1px solid #444; padding-top: 20px;">
-				<h3>Galeria Klimatu (Plugin jQuery: Lightbox)</h3>
+				<h3>Pionierzy Rapu/Trapu</h3>
 				<p style="font-size: 0.9rem; color: #888;">Kliknij w obrazek, aby powiększyć (wymaga JS):</p>
 				
 				<div style="display: flex; gap: 15px; flex-wrap: wrap;">
-					<a href="https://via.placeholder.com/800x600/000000/FFFFFF?text=Studio+Nagran" data-lightbox="rap-gallery" data-title="Studio Nagrań">
-						<img src="https://via.placeholder.com/150x150/000000/FFFFFF?text=Studio" alt="Miniatura Studio" style="border: 2px solid #444; border-radius: 5px;">
+					<a href="images/kendrickLamar.jpg" data-lightbox="rap-gallery" data-title="Kendrick Lamar (ur. 1987) to amerykański raper, autor tekstów i producent, powszechnie uważany za jednego z najbardziej wpływowych i krytycznie docenianych artystów swojego pokolenia. Jego karierę w skrócie można przedstawić następująco: Początki w Compton: Dorastał w niespokojnym mieście Compton w Kalifornii, miejscu naznaczonym przemocą gangów. Muzyka była dla niego sposobem na opisanie otaczającej go rzeczywistości i ucieczką od niej. Wczesna Kariera i Mixtape'y: Karierę zaczynał pod pseudonimem K.Dot, wydając serię mixtape'ów. Został zauważony przez Dr. Dre i podpisał kontrakt z jego wytwórnią Aftermath Entertainment oraz Top Dawg Entertainment. Przełom Krytyczny: Jego pierwszy duży album studyjny, good kid, m.A.A.d city (2012), zyskał powszechne uznanie krytyków. Był to konceptualny album opowiadający o dorastaniu w Compton, co ugruntowało jego reputację jako "opowiadacza historii".">
+						<img src="images/kendrickLamar.jpg" alt="Kendrick Lamar" style="width: 150px; height: 150px; object-fit: cover;">
 					</a>
-					<a href="https://via.placeholder.com/800x600/1f4c65/FFFFFF?text=Koncert+Live" data-lightbox="rap-gallery" data-title="Koncert na żywo">
-						<img src="https://via.placeholder.com/150x150/1f4c65/FFFFFF?text=Koncert" alt="Miniatura Koncert" style="border: 2px solid #444; border-radius: 5px;">
+					<a href="images/eminem.jpg" data-lightbox="rap-gallery" data-title="Eminem (właściwie Marshall Bruce Mathers III, ur. 1972) to amerykański raper, producent i aktor, powszechnie uznawany za jednego z najwybitniejszych artystów w historii hip-hopu. Jego karierę w skrócie można przedstawić następująco: Trudne Początki: Dorastał w ubóstwie w Detroit, w niestabilnym środowisku, zmagając się z problemami rodzinnymi, zastraszaniem w szkole i trudną relacją z matką. Hip-hop stał się dla niego ucieczką od rzeczywistości. Odkrycie przez Dr. Dre: Po latach walki o uznanie na lokalnej, zdominowanej przez czarnoskórych scenie rapowej, jego demo trafiło do rąk legendarnego producenta Dr. Dre, który podpisał z nim kontrakt w 1998 roku. Przełom i 'Slim Shady': Debiutancki album The Slim Shady LP (1999) okazał się ogromnym sukcesem komercyjnym, wprowadzając na scenę jego kontrowersyjne alter ego Slim Shady, znane z mrocznego humoru i prowokacyjnych tekstów.">
+						<img src="images/eminem.jpg" alt="Eminem" style="width: 150px; height: 150px; object-fit: cover;">
 					</a>
-					<a href="https://via.placeholder.com/800x600/550000/FFFFFF?text=Miksowanie" data-lightbox="rap-gallery" data-title="Konsola DJ-a">
-						<img src="https://via.placeholder.com/150x150/550000/FFFFFF?text=DJ" alt="Miniatura DJ" style="border: 2px solid #444; border-radius: 5px;">
+					<a href="images/lil_wayne.jpg" data-lightbox="rap-gallery" data-title="Lil Wayne (właściwie Dwayne Michael Carter Jr., ur. 1982) to wpływowy amerykański raper i potentat muzyczny. Jego karierę w skrócie można przedstawić następująco: Początki Kariery: Odkryty przez rapera Birdmana, mając zaledwie 11 lat podpisał kontrakt z wytwórnią Cash Money Records. W wieku 15 lat dołączył do popularnej grupy hiphopowej Hot Boys. Debiut Solowy i Sukces: Jego solowy debiut, album Tha Block Is Hot, ukazał się w 1999 roku i odniósł komercyjny sukces. Szczyt Popularności: Przełomowym momentem było wydanie w 2008 roku albumu Tha Carter III, który sprzedał się w milionach egzemplarzy i przyniósł mu cztery nagrody Grammy. Wpływ na Hip-Hop: Wayne jest ceniony za swój innowacyjny styl liryczny i unikalny głos. Uważa się go za jednego z najważniejszych raperów swojego pokolenia, który zrewolucjonizował gatunek, łącząc hip-hop z popem.">
+						<img src="images/lil_wayne.jpg" alt="Lil Wayne" style="width: 150px; height: 150px; object-fit: cover;">
 					</a>
 				</div>
 			</div>
@@ -127,7 +125,7 @@
 	</section>
 
 	<footer>
-		Made by Pawel Lipiak, informations shown were created with AI 
+		Made by Pawel Lipiak, informations about rap, trap, Eminem, Kendrick Lamar and Lil Wayne were created with AI help
 	</footer>
 
 	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>

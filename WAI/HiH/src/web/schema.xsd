@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:simpleType name="TypKrotkiTekst">
+        <xs:restriction base="xs:string">
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TypRok">
+        <xs:restriction base="xs:gYear">
+            <xs:minInclusive value="1970"/>
+            <xs:maxInclusive value="2030"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TypOcena">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="10"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TypListaLiczb">
+        <xs:restriction>
+            <xs:simpleType>
+                <xs:list itemType="xs:integer"/>
+            </xs:simpleType>
+            <xs:minLength value="1"/>
+            <xs:maxLength value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TypStatusUnia"> 
+        <xs:union memberTypes="xs:string xs:integer"/>
+    </xs:simpleType>
+
+    <xs:simpleType name="TypID"> 
+        <xs:restriction base="xs:string">
+            <xs:pattern value="art[0-9]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TypRodzajAlbumu"> 
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="LP"/>
+            <xs:enumeration value="EP"/>
+            <xs:enumeration value="Mixtape"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:attribute name="jezyk_domyslny" type="xs:string" default="PL"/>
+
+    <xs:group name="GrupaDanychOsobowych">
+        <xs:sequence>
+            <xs:element name="imie" type="TypKrotkiTekst"/>
+            <xs:element name="nazwisko" type="TypKrotkiTekst"/>
+            <xs:element name="rok_urodzenia" type="TypRok"/>
+        </xs:sequence>
+    </xs:group>
+
+    <xs:element name="zdjecie" type="TypZdjecie"/>
+
+    <xs:complexType name="TypDaneOsobowe">
+        <xs:group ref="GrupaDanychOsobowych"/> </xs:complexType>
+
+    <xs:complexType name="TypZdjecie">
+        <xs:attribute name="url" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="TypLink"> 
+        <xs:simpleContent>
+            <xs:extension base="xs:string">
+                <xs:attribute name="ref" type="xs:string" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+    
+    <xs:complexType name="TypAutor">
+        <xs:sequence>
+             <xs:element name="nick" type="xs:string"/>
+             <xs:element name="kontakt" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="TypStatystyki">
+        <xs:sequence>
+            <xs:element name="liczba_albumow" type="xs:integer"/>
+            <xs:element name="ocena_fanow" type="TypOcena"/>
+            <xs:element name="szczesliwe_liczby" type="TypListaLiczb" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="TypInfo">
+        <xs:sequence>
+            <xs:element name="autor" type="TypAutor"/>
+        </xs:sequence>
+        <xs:attribute name="wersja" type="xs:decimal"/>
+        <xs:attribute name="data_aktualizacji" type="xs:date"/>
+    </xs:complexType>
+
+    <xs:element name="katalog_muzyczny">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="info_o_katalogu" type="TypInfo"/>
+                <xs:element name="artysci">
+                    <xs:complexType> 
+                        <xs:sequence>
+                            <xs:element name="artysta" maxOccurs="unbounded">
+                                <xs:complexType> 
+                                    <xs:sequence>
+                                        <xs:element name="pseudonim">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:minLength value="2"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        
+                                        <xs:element name="dane_osobowe" type="TypDaneOsobowe"/>
+                                        <xs:element name="statystyki" type="TypStatystyki"/>
+                                        
+                                        <xs:element name="dyskografia">
+                                            <xs:complexType> 
+                                                <xs:sequence>
+                                                    <xs:element name="album" maxOccurs="unbounded">
+                                                        <xs:complexType> 
+                                                            <xs:sequence>
+                                                                <xs:element name="tytul" type="xs:string"/>
+                                                                <xs:element name="rok_wydania" type="TypRok"/>
+                                                                <xs:element name="gatunki">
+                                                                    <xs:complexType>
+                                                                        <xs:sequence>
+                                                                            <xs:element name="gatunek" maxOccurs="unbounded">
+                                                                                 <xs:simpleType>
+                                                                                     <xs:restriction base="xs:string">
+                                                                                         <xs:whiteSpace value="collapse"/>
+                                                                                     </xs:restriction>
+                                                                                 </xs:simpleType>
+                                                                            </xs:element>
+                                                                        </xs:sequence>
+                                                                    </xs:complexType>
+                                                                </xs:element>
+                                                                <xs:element name="link" type="TypLink"/>
+                                                            </xs:sequence>
+                                                            <xs:attribute name="typ" type="TypRodzajAlbumu" default="LP"/>
+                                                            <xs:attribute ref="jezyk_domyslny"/> </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        
+                                        <xs:element ref="zdjecie"/>
+                                    </xs:sequence>
+                                    
+                                    <xs:attribute name="id" type="TypID" use="required"/>
+                                    <xs:attribute name="kraj">
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:maxLength value="30"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:attribute>
+                                    <xs:attribute name="status" type="TypStatusUnia"/>
+                                    <xs:attribute ref="jezyk_domyslny"/> </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

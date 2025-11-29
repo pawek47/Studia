@@ -1,0 +1,158 @@
+/* Import czcionki */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+body {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+h1 {
+    font-size: 5vw; /* Skalowanie czcionki względem szerokości okna */
+}
+/* Układ strony - kontenery */
+header, nav, main, footer {
+    padding: 20px;
+    text-align: center;
+}
+
+header {
+    background-color: #111;
+    border-bottom: 4px solid #333;
+}
+
+/* Animacja (Keyframes) [cite: 33] */
+@keyframes glow {
+    0% { text-shadow: 0 0 5px #fff; }
+    50% { text-shadow: 0 0 20px #1fd7e8, 0 0 30px #1fd7e8; }
+    100% { text-shadow: 0 0 5px #fff; }
+}
+
+.anim-title {
+    text-transform: uppercase;
+    animation: glow 3s infinite alternate; /* Użycie animacji */
+}
+
+/* Menu i Podmenu [cite: 28] */
+.main-menu {
+    list-style: none;
+    padding: 0;
+    background: #252525;
+    display: inline-flex; /* Poziome menu */
+    gap: 20px;
+    border-radius: 8px;
+}
+
+.main-menu li {
+    position: relative;
+}
+
+.main-menu a {
+    display: block;
+    padding: 15px 25px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s; /* Efekt przejścia (Transition) [cite: 33] */
+}
+
+.main-menu a:hover, .main-menu a.active {
+    background-color: #1fd7e8;
+    color: #000;
+}
+
+/* Podmenu (rozwijane) */
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #333;
+    list-style: none;
+    padding: 0;
+    min-width: 150px;
+    z-index: 1000;
+}
+
+.dropdown:hover .submenu {
+    display: block;
+}
+
+.submenu li a {
+    padding: 10px;
+    border-bottom: 1px solid #444;
+}
+/* Pseudoelement (wymagany przez instrukcję) */
+p::first-letter {
+    font-weight: bold;
+    color: #1fd7e8;
+}
+/* Tabela [cite: 35] */
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: #2a2a2a;
+}
+th, td {
+    border: 1px solid #444;
+    padding: 12px;
+}
+th {
+    background-color: #1fd7e8;
+    color: #000;
+}
+tr:nth-child(even) {
+    background-color: #333; /* Pseudoklasa nth-child [cite: 44] */
+}
+tr:hover {
+    background-color: #444; /* Pseudoklasa hover */
+}
+
+/* Formularz */
+input, select {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+    border: 1px solid #555;
+    background: #333;
+    color: #fff;
+}
+.reset-btn {
+    background-color: #aa0000;
+    color: white;
+}
+
+/* Responsywność (Media Queries) [cite: 16-20] */
+@media screen and (max-width: 600px) {
+    .main-menu {
+        flex-direction: column; /* Pionowe menu na telefonie */
+        display: flex;
+        width: 100%;
+    }
+    .main-menu a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .submenu {
+        position: static; /* Statyczne podmenu na mobilkach */
+    }
+    table {
+        font-size: 0.8em;
+        width: 100%;
+    }
+}
+
+/* Galeria */
+.gallery-grid img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 2px solid #444;
+    margin: 5px;
+    transition: transform 0.3s;
+}
+.gallery-grid img:hover {
+    transform: scale(1.1);
+}
