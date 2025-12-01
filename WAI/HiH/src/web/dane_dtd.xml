@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE katalog_muzyczny SYSTEM "baza.dtd">
+<katalog_muzyczny>
+   <info_o_katalogu wersja="2.0" data_aktualizacji="2025-11-29">
+       <autor>
+           <nick>Paweł</nick>
+           <kontakt>s208448@student.pg.edu.pl</kontakt>
+       </autor>
+   </info_o_katalogu>
+   <artysci>
+        <artysta id="art1" kraj="USA" status="legenda">
+            <pseudonim>Eminem</pseudonim>
+            <dane_osobowe>
+                <imie>Marshall</imie>
+                <nazwisko>Mathers</nazwisko>
+                <rok_urodzenia>1972</rok_urodzenia>
+            </dane_osobowe>
+            <statystyki>
+                <liczba_albumow>11</liczba_albumow>
+                <ocena_fanow>10</ocena_fanow>
+                <szczesliwe_liczby>3 7 13</szczesliwe_liczby>
+            </statystyki>
+            <dyskografia>
+                <album typ="LP">
+                    <tytul>The Eminem Show</tytul>
+                    <rok_wydania>2002</rok_wydania>
+                    <gatunki>
+                        <gatunek>Rap</gatunek>
+                    </gatunki>
+                    <link ref="http://eminem.com">Oficjalna strona</link>
+                </album>
+            </dyskografia>
+            <zdjecie url="images/eminem.jpg" />
+        </artysta>
+
+        <artysta id="art2" kraj="USA" status="aktywny">
+            <pseudonim>Kendrick Lamar</pseudonim>
+            <dane_osobowe>
+                <imie>Kendrick</imie>
+                <nazwisko>Duckworth</nazwisko>
+                <rok_urodzenia>1987</rok_urodzenia>
+            </dane_osobowe>
+            <statystyki>
+                <liczba_albumow>5</liczba_albumow>
+                <ocena_fanow>10</ocena_fanow>
+            </statystyki>
+            <dyskografia>
+                <album typ="LP">
+                    <tytul>DAMN.</tytul>
+                    <rok_wydania>2017</rok_wydania>
+                    <gatunki>
+                        <gatunek>Rap</gatunek>
+                    </gatunki>
+                    <link ref="http://kendrick.com">Profil</link>
+                </album>
+            </dyskografia>
+            <zdjecie url="images/kendrick.jpg" />
+        </artysta>
+        
+        <artysta id="art3" kraj="Polska" status="aktywny">
+            <pseudonim>Taco</pseudonim>
+            <dane_osobowe>
+                <imie>Filip</imie>
+                <nazwisko>Szczesniak</nazwisko>
+                <rok_urodzenia>1990</rok_urodzenia>
+            </dane_osobowe>
+            <statystyki>
+                <liczba_albumow>8</liczba_albumow>
+                <ocena_fanow>8</ocena_fanow>
+            </statystyki>
+            <dyskografia>
+                <album typ="EP">
+                    <tytul>Trojkat</tytul>
+                    <rok_wydania>2014</rok_wydania>
+                    <gatunki>
+                        <gatunek>Rap</gatunek>
+                    </gatunki>
+                    <link ref="http://taco.com">Strona</link>
+                </album>
+            </dyskografia>
+            <zdjecie url="images/taco.jpg" />
+        </artysta>
+    </artysci>
+</katalog_muzyczny>

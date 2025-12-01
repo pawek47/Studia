@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>rap i trap</title>
+	<link rel="stylesheet" href="styling.css" />
+	
+	<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet" />
+
+	<noscript>
+		<style>
+			.js-control, #add-song-btn, #save-name-btn, #username-input, #song-input { 
+				display: none !important; 
+			}
+			.no-js-alert {
+				display: block !important;
+				background-color: #aa0000;
+				color: white;
+				padding: 15px;
+				text-align: center;
+				margin-bottom: 20px;
+				border: 1px solid white;
+			}
+		</style>
+	</noscript>
+</head>
+<body>
+	<a id="top"></a>
+	
+	<noscript>
+		<div class="no-js-alert">
+			Uwaga: JavaScript jest wyłączony. Odtwarzacz, playlista i personalizacja są niedostępne. Treść strony pozostaje widoczna.
+		</div>
+	</noscript>
+
+	<div id="wrapper">
+		<header>
+			<h1>Czym jest rap i trap?</h1>
+		</header>
+		
+		<section id="project">
+			<div id="accordion">
+				
+				<h3>Rap</h3>
+				<div>
+					<p>
+						Rap to gatunek muzyczny wywodzący się z kultury hip-hopowej, w którym najważniejsze są słowa oraz sposób ich rytmicznego wypowiadania do podkładu muzycznego. Rap opiera się na rymach, rytmie i tzw. flow, czyli charakterystycznym sposobie prowadzenia tekstu. Często porusza tematy związane z codziennym życiem, emocjami, doświadczeniami, problemami społecznymi czy rywalizacją słowną. Podkład muzyczny może być różnorodny, od sampli po bardziej rozbudowane aranżacje, ale to warstwa tekstowa zazwyczaj dominuje.
+					</p>
+					<h4>Przykład rapowego beatu</h4>
+					<audio id="rap" src="dzwiek/rap.wav"></audio>
+					<button class="primary_btn js-control" id="rap_toggler" onclick="toggleRap()">Kliknij, aby odtworzyć/zatrzymać</button>
+				</div>
+
+				<h3>Trap</h3>
+				<div>
+					<p>
+						Trap natomiast jest podgatunkiem rapu, który powstał w południowych Stanach Zjednoczonych, a jego nazwa pochodzi od slangu określającego miejsca związane z nielegalnymi interesami. Cechuje się charakterystycznym brzmieniem: mocnym basem, szybkim rytmem hi-hatów i często mroczną, minimalistyczną melodią. W trapie większy nacisk kładzie się na klimat i brzmienie niż na złożone teksty, często pojawia się też autotune oraz melodyjne, śpiewane fragmenty.
+					</p>
+					<h4>Przykład trapowego beatu</h4>
+					<audio id="trap" src="dzwiek/trap.wav"></audio>
+					<button class="primary_btn js-control" id="trap_toggler" onclick="toggleTrap()">Kliknij, aby odtworzyć/zatrzymać</button>
+				</div>
+
+			</div>
+		</section>
+	</div>
+
+	<div id="dialog-message" title="Witaj na stronie!" style="display:none;">
+		<p>
+			Cześć! Dzięki za odwiedziny. Pamiętaj, żeby włączyć głośniki, aby posłuchać przykładów bitów.
+		</p>
+	</div>
+
+	<section id="interactive-zone" style="margin-top: 50px; border-top: 1px solid #444; padding-top: 20px;">
+			
+			<div id="user-greeting">
+				<h3>Personalizacja</h3>
+				<input type="text" id="username-input" placeholder="Podaj swoje imię">
+				<button class="primary_btn" id="save-name-btn">Zapamiętaj mnie</button>
+				<p id="greeting-msg"></p>
+			</div>
+
+			<h3>Zapisz się na Rap-Newsletter</h3>
+			<form action="odbierz.php" method="POST">
+				<label for="email"> Twój email:</label><br>
+				<input type="email" id="email" name="email" required placeholder="ziomek@example.com"><br><br>
+				
+				<label for="gatunek">Ulubiony gatunek:</label>
+				<select name="gatunek" id="gatunek">
+					<option value="rap">Klasyczny Rap</option>
+					<option value="trap">Trap</option>
+				</select><br><br>
+
+				<button type="submit" class="primary_btn">Wyślij (Test formularza)</button>
+			</form>
+			<p style="font-size: 0.8rem; color: #888;"></p>
+
+			<h3>Twoja playlista (Dodaj utwór)</h3>
+			<input type="text" id="song-input" placeholder="Np. Travis Scott - Goosebumps">
+			<button class="primary_btn" id="add-song-btn">Dodaj do listy</button>
+			
+			<ul id="song-list" style="margin-top: 20px;">
+				<li>Przykładowy utwór: Eminem - Lose Yourself</li>
+			</ul>
+
+			<div id="gallery-container" style="margin-top: 40px; border-top: 1px solid #444; padding-top: 20px;">
+				<h3>Pionierzy Rapu/Trapu</h3>
+				<p style="font-size: 0.9rem; color: #888;">Kliknij w obrazek, aby powiększyć (wymaga JS):</p>
+				
+				<div style="display: flex; gap: 15px; flex-wrap: wrap;">
+					<a href="images/kendrickLamar.jpg" data-lightbox="rap-gallery" data-title="Kendrick Lamar (ur. 1987) to amerykański raper, autor tekstów i producent, powszechnie uważany za jednego z najbardziej wpływowych i krytycznie docenianych artystów swojego pokolenia. Jego karierę w skrócie można przedstawić następująco: Początki w Compton: Dorastał w niespokojnym mieście Compton w Kalifornii, miejscu naznaczonym przemocą gangów. Muzyka była dla niego sposobem na opisanie otaczającej go rzeczywistości i ucieczką od niej. Wczesna Kariera i Mixtape'y: Karierę zaczynał pod pseudonimem K.Dot, wydając serię mixtape'ów. Został zauważony przez Dr. Dre i podpisał kontrakt z jego wytwórnią Aftermath Entertainment oraz Top Dawg Entertainment. Przełom Krytyczny: Jego pierwszy duży album studyjny, good kid, m.A.A.d city (2012), zyskał powszechne uznanie krytyków. Był to konceptualny album opowiadający o dorastaniu w Compton, co ugruntowało jego reputację jako "opowiadacza historii".">
+						<img src="images/kendrickLamar.jpg" alt="Kendrick Lamar" style="width: 150px; height: 150px; object-fit: cover;">
+					</a>
+					<a href="images/eminem.jpg" data-lightbox="rap-gallery" data-title="Eminem (właściwie Marshall Bruce Mathers III, ur. 1972) to amerykański raper, producent i aktor, powszechnie uznawany za jednego z najwybitniejszych artystów w historii hip-hopu. Jego karierę w skrócie można przedstawić następująco: Trudne Początki: Dorastał w ubóstwie w Detroit, w niestabilnym środowisku, zmagając się z problemami rodzinnymi, zastraszaniem w szkole i trudną relacją z matką. Hip-hop stał się dla niego ucieczką od rzeczywistości. Odkrycie przez Dr. Dre: Po latach walki o uznanie na lokalnej, zdominowanej przez czarnoskórych scenie rapowej, jego demo trafiło do rąk legendarnego producenta Dr. Dre, który podpisał z nim kontrakt w 1998 roku. Przełom i 'Slim Shady': Debiutancki album The Slim Shady LP (1999) okazał się ogromnym sukcesem komercyjnym, wprowadzając na scenę jego kontrowersyjne alter ego Slim Shady, znane z mrocznego humoru i prowokacyjnych tekstów.">
+						<img src="images/eminem.jpg" alt="Eminem" style="width: 150px; height: 150px; object-fit: cover;">
+					</a>
+					<a href="images/lil_wayne.jpg" data-lightbox="rap-gallery" data-title="Lil Wayne (właściwie Dwayne Michael Carter Jr., ur. 1982) to wpływowy amerykański raper i potentat muzyczny. Jego karierę w skrócie można przedstawić następująco: Początki Kariery: Odkryty przez rapera Birdmana, mając zaledwie 11 lat podpisał kontrakt z wytwórnią Cash Money Records. W wieku 15 lat dołączył do popularnej grupy hiphopowej Hot Boys. Debiut Solowy i Sukces: Jego solowy debiut, album Tha Block Is Hot, ukazał się w 1999 roku i odniósł komercyjny sukces. Szczyt Popularności: Przełomowym momentem było wydanie w 2008 roku albumu Tha Carter III, który sprzedał się w milionach egzemplarzy i przyniósł mu cztery nagrody Grammy. Wpływ na Hip-Hop: Wayne jest ceniony za swój innowacyjny styl liryczny i unikalny głos. Uważa się go za jednego z najważniejszych raperów swojego pokolenia, który zrewolucjonizował gatunek, łącząc hip-hop z popem.">
+						<img src="images/lil_wayne.jpg" alt="Lil Wayne" style="width: 150px; height: 150px; object-fit: cover;">
+					</a>
+				</div>
+			</div>
+
+	</section>
+
+	<footer>
+		Made by Pawel Lipiak, informations about rap, trap, Eminem, Kendrick Lamar and Lil Wayne were created with AI help
+	</footer>
+
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+	<script src="tech.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!ENTITY % tekst "PCDATA">
+<!ENTITY % atrybut_wymagany "REQUIRED">
+
+<!ELEMENT katalog_muzyczny (info_o_katalogu, artysci)>
+
+<!ELEMENT info_o_katalogu (autor | redakcja)> 
+<!ELEMENT autor (nick, kontakt)>
+<!ELEMENT redakcja (#PCDATA)>
+
+<!ELEMENT nick (#%tekst;)> 
+<!ELEMENT kontakt (#%tekst;)>
+
+<!ELEMENT artysci (artysta+)>
+<!ELEMENT artysta (pseudonim, dane_osobowe, statystyki, dyskografia, zdjecie)>
+<!ELEMENT pseudonim (#PCDATA)>
+
+<!ELEMENT dane_osobowe (imie, nazwisko, rok_urodzenia)>
+<!ELEMENT imie (#PCDATA)>
+<!ELEMENT nazwisko (#PCDATA)>
+<!ELEMENT rok_urodzenia (#PCDATA)>
+
+<!ELEMENT statystyki (liczba_albumow, ocena_fanow, szczesliwe_liczby?)>
+<!ELEMENT liczba_albumow (#PCDATA)>
+<!ELEMENT ocena_fanow (#PCDATA)>
+<!ELEMENT szczesliwe_liczby (#PCDATA)>
+
+<!ELEMENT dyskografia (album+)>
+<!ELEMENT album (tytul, rok_wydania, gatunki, link)>
+<!ELEMENT tytul (#PCDATA)>
+<!ELEMENT gatunki (gatunek+)>
+<!ELEMENT gatunek (#PCDATA)>
+<!ELEMENT link (#PCDATA)>
+
+<!ELEMENT zdjecie EMPTY>
+
+<!ATTLIST info_o_katalogu
+    wersja CDATA "1.0"
+    data_aktualizacji CDATA #IMPLIED>
+
+<!ATTLIST artysta
+    id ID #%atrybut_wymagany;
+    kraj CDATA #IMPLIED
+    status CDATA "aktywny"
+    jezyk_domyslny CDATA #IMPLIED> 
+
+<!ATTLIST album
+    typ (LP|EP|Mixtape) "LP"
+    jezyk_domyslny CDATA #IMPLIED>
+
+<!ATTLIST link
+    ref CDATA #REQUIRED>
+
+<!ATTLIST zdjecie
+    url CDATA #REQUIRED>

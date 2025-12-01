@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="laby8_zadanie/laby8_zadanie.vcxproj" Id="d02e21e8-e35f-41aa-a0d0-157a27c7496f" />
+</Solution>

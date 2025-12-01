@@ -1,0 +1,1 @@
+db.createUser({ user: "admin", pwd: "p@ssword", roles: [ "userAdminAnyDatabase" ] })
