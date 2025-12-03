@@ -6,15 +6,19 @@
 #include "game.h"
 #include <chrono>
 using namespace std;
-void gotoXY(short x, short y)
-{
-    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
-    COORD pos = { x, y };   // (kolumna, wiersz) od 0
-    SetConsoleCursorPosition(hOut, pos);
-}
 void Clear()
 {
     system("cls");
+}
+void ShowConsoleCursor(bool showFlag)
+{
+    HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE);
+
+    CONSOLE_CURSOR_INFO     cursorInfo;
+
+    GetConsoleCursorInfo(out, &cursorInfo);
+    cursorInfo.bVisible = showFlag; // set the cursor visibility
+    SetConsoleCursorInfo(out, &cursorInfo);
 }
 int LoadGameConfig(GameConfig* cfg)
 {
@@ -53,6 +57,10 @@ int LoadGameConfig(GameConfig* cfg)
         else if (std::strncmp(line, "HUNTER_SPAWN_INTERVAL=", 23) == 0)
         {
             cfg->hunterSpawnInterval = std::atoi(line + 23);
+        }
+        else if (std::strncmp(line, "SEED=", 5) == 0)
+        {
+            cfg->seed = std::atoi(line + 5);
         }
         else if (std::strncmp(line, "HUNTER_TYPE=", 12) == 0)
         {
@@ -113,7 +121,9 @@ int main()
         cout<< "Failed to load game configuration." << endl;
         return 1;
 	}
+	srand(cfg.seed);
     InitializeGame(cfg);
+    ShowConsoleCursor(false);
     std::chrono::high_resolution_clock::time_point prev_time;
     prev_time = std::chrono::high_resolution_clock::now();
     double duration;
@@ -123,8 +133,9 @@ int main()
         duration = duration_nano / NANO;
         prev_time = std::chrono::high_resolution_clock::now();
 		gotoXY(0, 0);
-        PlayGame(duration); // duration w sekundach
+        UpdateTick(duration); // duration w sekundach
        
     }
+	cout << "Game Over!, time is up!" << endl;
 }
 

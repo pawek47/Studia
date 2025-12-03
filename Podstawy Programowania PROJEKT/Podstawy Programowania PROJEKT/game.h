@@ -19,6 +19,7 @@ struct GameConfig
 	int timeLimit; //time in seconds
 	int starSpawnInterval;
 	int hunterSpawnInterval;
+	int seed;
 
 	HunterConfig hunters[MAX_HUNTER_TYPES];
 	int hunterCount;
@@ -28,23 +29,31 @@ struct Star {
 	float Y;
 	float speed;
 };
-struct Game {
-	double timer; //time in seconds
-	GameConfig cfg;
+enum Direction {
+	NULL_DIR,
+	LEFT,
+	RIGHT,
+	UP,
+	DOWN,
 };
 struct Swallow {
 	float speed;
 	float X;
 	float Y;
 	int health = 100;
-	enum Direction {
-		LEFT,
-		RIGHT,
-		UP,
-		DOWN
-	};
+	Direction dir;
 };
-void PlayGame(double duration);
+
+struct Game {
+	double timer; //time in seconds
+	GameConfig cfg;
+	Swallow swallow;
+	Star* star;
+	int star_count;
+};
+void UpdateTick(double duration);
 void InitializeGame(GameConfig &cfg);
 void CreateBoard();
+void HandleInput();
+void gotoXY(short x, short y);
 
