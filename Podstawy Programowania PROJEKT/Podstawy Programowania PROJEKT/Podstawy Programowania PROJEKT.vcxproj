@@ -132,6 +132,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="game.h" />
+    <ClInclude Include="readcfg.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="config.txt" />

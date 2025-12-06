@@ -1,7 +1,7 @@
 function toggleRap() {
     const audio_rap = document.getElementById("rap");
     const button = document.getElementById("rap_toggler");
-    if (!audio_rap) return; // Zabezpieczenie
+    if (!audio_rap) return;
     
     if (audio_rap.paused) {
         audio_rap.play();
@@ -27,14 +27,12 @@ function toggleTrap() {
 }
 
 document.addEventListener("DOMContentLoaded", function() {
-    // Akordeon tylko jeśli istnieje
     if ($("#accordion").length) {
         $("#accordion").accordion({
             collapsible: true, active: 0, heightStyle: "content", animate: 200
         });
     }
 
-    // Personalizacja
     const savedName = localStorage.getItem("rap_username");
     const greetingMsg = document.getElementById("greeting-msg");
     if (savedName && greetingMsg) {
@@ -54,7 +52,6 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // Playlista
     const addSongBtn = document.getElementById("add-song-btn");
     if(addSongBtn) {
         addSongBtn.addEventListener("click", function() {

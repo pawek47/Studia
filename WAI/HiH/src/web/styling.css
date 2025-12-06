@@ -1,4 +1,3 @@
-/* Import czcionki */
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 
 body {
@@ -9,9 +8,8 @@ body {
     padding: 0;
 }
 h1 {
-    font-size: 5vw; /* Skalowanie czcionki względem szerokości okna */
+    font-size: 5vw;
 }
-/* Układ strony - kontenery */
 header, nav, main, footer {
     padding: 20px;
     text-align: center;
@@ -22,7 +20,6 @@ header {
     border-bottom: 4px solid #333;
 }
 
-/* Animacja (Keyframes) [cite: 33] */
 @keyframes glow {
     0% { text-shadow: 0 0 5px #fff; }
     50% { text-shadow: 0 0 20px #1fd7e8, 0 0 30px #1fd7e8; }
@@ -31,15 +28,14 @@ header {
 
 .anim-title {
     text-transform: uppercase;
-    animation: glow 3s infinite alternate; /* Użycie animacji */
+    animation: glow 3s infinite alternate;
 }
 
-/* Menu i Podmenu [cite: 28] */
 .main-menu {
     list-style: none;
     padding: 0;
     background: #252525;
-    display: inline-flex; /* Poziome menu */
+    display: inline-flex; 
     gap: 20px;
     border-radius: 8px;
 }
@@ -54,7 +50,7 @@ header {
     color: #fff;
     text-decoration: none;
     font-weight: bold;
-    transition: background 0.3s; /* Efekt przejścia (Transition) [cite: 33] */
+    transition: background 0.3s;
 }
 
 .main-menu a:hover, .main-menu a.active {
@@ -62,7 +58,6 @@ header {
     color: #000;
 }
 
-/* Podmenu (rozwijane) */
 .submenu {
     display: none;
     position: absolute;
@@ -83,12 +78,10 @@ header {
     padding: 10px;
     border-bottom: 1px solid #444;
 }
-/* Pseudoelement (wymagany przez instrukcję) */
 p::first-letter {
     font-weight: bold;
     color: #1fd7e8;
 }
-/* Tabela [cite: 35] */
 table {
     width: 80%;
     margin: 20px auto;
@@ -104,13 +97,12 @@ th {
     color: #000;
 }
 tr:nth-child(even) {
-    background-color: #333; /* Pseudoklasa nth-child [cite: 44] */
+    background-color: #333; 
 }
 tr:hover {
-    background-color: #444; /* Pseudoklasa hover */
+    background-color: #444;
 }
 
-/* Formularz */
 input, select {
     padding: 10px;
     margin: 5px;
@@ -124,10 +116,9 @@ input, select {
     color: white;
 }
 
-/* Responsywność (Media Queries) [cite: 16-20] */
 @media screen and (max-width: 600px) {
     .main-menu {
-        flex-direction: column; /* Pionowe menu na telefonie */
+        flex-direction: column;
         display: flex;
         width: 100%;
     }
@@ -136,7 +127,7 @@ input, select {
         box-sizing: border-box;
     }
     .submenu {
-        position: static; /* Statyczne podmenu na mobilkach */
+        position: static;
     }
     table {
         font-size: 0.8em;
@@ -144,7 +135,6 @@ input, select {
     }
 }
 
-/* Galeria */
 .gallery-grid img {
     width: 150px;
     height: 150px;

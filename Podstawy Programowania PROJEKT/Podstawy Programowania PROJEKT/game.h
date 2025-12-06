@@ -10,7 +10,14 @@ struct HunterConfig
 	int bounces;
 	int damage;
 };
-
+struct Hunter {
+	float X;
+	float Y;
+	float deltaX;
+	float deltaY;
+	int remaining_bounces;
+	HunterConfig* cfg;
+};
 struct GameConfig
 {
 	int mapWidth;
@@ -20,14 +27,17 @@ struct GameConfig
 	int starSpawnInterval;
 	int hunterSpawnInterval;
 	int seed;
+	int max_stars;
+	int max_hunters;
 
 	HunterConfig hunters[MAX_HUNTER_TYPES];
-	int hunterCount;
+	int hunterCfgCount;
 };
 struct Star {
 	float X;
-	float Y;
+	float Y = -1;
 	float speed;
+
 };
 enum Direction {
 	NULL_DIR,
@@ -41,6 +51,7 @@ struct Swallow {
 	float X;
 	float Y;
 	int health = 100;
+	int star_count = 0;
 	Direction dir;
 };
 
@@ -48,12 +59,20 @@ struct Game {
 	double timer; //time in seconds
 	GameConfig cfg;
 	Swallow swallow;
-	Star* star;
-	int star_count;
+	Star* stars;
+	int current_stars_amount = 0;
+	Hunter* hunters;
+	int current_hunters_amount = 0;
 };
-void UpdateTick(double duration);
+int UpdateTick(double duration);
 void InitializeGame(GameConfig &cfg);
 void CreateBoard();
 void HandleInput();
 void gotoXY(short x, short y);
+void ShowConsoleCursor(bool showFlag);
+void EndGame();
+void UpdateStarsPosition(float duration);
+bool DrawStars(int x, int y);
+bool CheckIfStarExist(int index);
+
 
