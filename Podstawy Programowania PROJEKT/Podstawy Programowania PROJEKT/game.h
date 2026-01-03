@@ -48,7 +48,7 @@ struct Game {
 	double timer; //time in seconds
 	GameConfig cfg;
 	Swallow swallow;
-	Star* star;
+	Star* star = new Star;
 	int star_count;
 };
 void UpdateTick(double duration);

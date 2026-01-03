@@ -12,12 +12,32 @@ void InitializeGame(GameConfig& cfg) {
 	Swallow_Game.swallow.Y = (Swallow_Game.cfg.mapHeight - 1) / 2;
 	Swallow_Game.swallow.dir = NULL_DIR;
 	Swallow_Game.swallow.speed = 3.0f;
+	Swallow_Game.star->Y = 1;
 }
 void gotoXY(short x, short y)
 {
 	HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
 	COORD pos = { x, y }; 
 	SetConsoleCursorPosition(hOut, pos);
+}
+void CreateStars() {
+ 	Swallow_Game.star->X = rand() % ((int)(Swallow_Game.cfg.mapWidth - 2)) + 1;
+	Swallow_Game.star->speed = (rand() % 3 + 1) * 0.5f;
+	if(Swallow_Game.star->Y < Swallow_Game.cfg.mapHeight) Swallow_Game.star->Y+=Swallow_Game.star->speed*0.5f;
+}
+
+void DrawStars() {
+	gotoXY(1, 1);
+	CreateStars();
+	for (int i = 1; i < Swallow_Game.cfg.mapHeight-1; i++) {
+		for(int j=1; j< Swallow_Game.cfg.mapWidth-1; j++) {
+			if (j == (int)(Swallow_Game.star->X) && i == (int)(Swallow_Game.star->Y)) {
+				cout << '*';
+			}
+			else cout << ' ';
+		}
+		cout << endl;
+	}
 }
 void HandleInput() {
 	if (Swallow_Game.swallow.dir != NULL_DIR) {
@@ -34,6 +54,18 @@ void HandleInput() {
 		case RIGHT:
 			if (Swallow_Game.swallow.X < Swallow_Game.cfg.mapWidth - 2) Swallow_Game.swallow.X += Swallow_Game.swallow.speed * 0.5f;
 			break;
+		}
+		if ((int)Swallow_Game.swallow.X <= 0) {
+			Swallow_Game.swallow.X = 0;
+		}
+		if ((int)Swallow_Game.swallow.X >= Swallow_Game.cfg.mapWidth - 1) {
+			Swallow_Game.swallow.X = Swallow_Game.cfg.mapWidth - 2;
+		}
+		if((int)Swallow_Game.swallow.Y <= 0) {
+			Swallow_Game.swallow.Y = 0;
+		}
+		if ((int)Swallow_Game.swallow.Y >= Swallow_Game.cfg.mapHeight - 1) {
+			Swallow_Game.swallow.Y = Swallow_Game.cfg.mapHeight - 2;
 		}
 	}
 	if (_kbhit()) {
@@ -65,7 +97,7 @@ void CreateBoard() {
 	for (int i = 0;i < Swallow_Game.cfg.mapHeight; i++) {
 		for(int j = 0; j < Swallow_Game.cfg.mapWidth; j++) {
 			if (j == Swallow_Game.cfg.mapWidth - 1 || j == 0) cout << '|';
-			if (i == (int)(Swallow_Game.swallow.Y) && j == (int)(Swallow_Game.swallow.X)) {
+			if (i == (int)(Swallow_Game.swallow.Y ) && j == (int)(Swallow_Game.swallow.X)) {
 				cout << 'S';
 			}
 			else cout << ' ';
