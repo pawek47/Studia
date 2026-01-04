@@ -16,8 +16,15 @@ void ShowConsoleCursor(bool showFlag)
 	SetConsoleCursorInfo(out, &cursorInfo);
 }
 
+void SetColor(int color) {
+	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+	SetConsoleTextAttribute(hConsole, color);
+	// 7 = White (domyœlny), 10 = Green (Jaskó³ka), 
+	// 12 = Red (Hunter), 14 = Yellow (Gwiazda), 11 = Cyan (Status)
+}
 
 void InitializeGame(GameConfig& cfg) {
+	system("mode con: cols=100 lines=40");
 	Swallow_Game.cfg = cfg;
 	Swallow_Game.timer = cfg.timeLimit;
 	Swallow_Game.swallow.X = (Swallow_Game.cfg.mapWidth - 1) / 2;
@@ -33,26 +40,134 @@ void InitializeGame(GameConfig& cfg) {
 	for (int i = 0; i < cfg.max_hunters; i++) {
 		Swallow_Game.hunters[i].Y = -1;
 		Swallow_Game.hunters[i].X = -1;
+		Swallow_Game.hunters[i].setToRespawn = true;
+		Swallow_Game.hunters[i].cfg = nullptr;
 	}
 	ShowConsoleCursor(false);
 }
 
+void CollisionsWithHunters() {
+
+	for (int i = 0; i < Swallow_Game.cfg.max_hunters; i++) {
+		if (Swallow_Game.hunters[i].setToRespawn || Swallow_Game.hunters[i].cfg == nullptr)
+			continue;
+		if (Swallow_Game.swallow.X >= Swallow_Game.hunters[i].X && Swallow_Game.swallow.X <= Swallow_Game.hunters[i].X + Swallow_Game.hunters[i].cfg->shapeWidth &&
+			Swallow_Game.swallow.Y >= Swallow_Game.hunters[i].Y && Swallow_Game.swallow.Y <= Swallow_Game.hunters[i].Y + Swallow_Game.hunters[i].cfg->shapeHeight) {
+			Swallow_Game.swallow.health -= Swallow_Game.hunters[i].cfg->damage;
+			Swallow_Game.hunters[i].setToRespawn = true;
+			Swallow_Game.current_hunters_amount--;
+		}
+	}
+}
 void gotoXY(short x, short y)
 {
 	HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
 	COORD pos = { x, y }; 
 	SetConsoleCursorPosition(hOut, pos);
 }
-void CreateHunter() {
-	if (Swallow_Game.current_hunters_amount >= Swallow_Game.cfg.max_hunters)
-		return;
-	for (int i = 0; i < Swallow_Game.cfg.max_hunters; i++) {
-		if (Swallow_Game.hunters[i].Y == -1 && Swallow_Game.hunters[i].X == -1) {
-			 Swallow_Game.hunters[i].cfg = &Swallow_Game.cfg.hunters[rand() % Swallow_Game.cfg.hunterCfgCount];
 
+// tangens - y, ctg - x
+void UpdateHunterPosition(float deltaTime) {
+	for (int i = 0; i < Swallow_Game.cfg.max_hunters; i++) {
+		Swallow_Game.hunters[i].X += Swallow_Game.hunters[i].dirX * deltaTime * Swallow_Game.cfg.hunters->speed * 5.0f;
+		Swallow_Game.hunters[i].Y += Swallow_Game.hunters[i].dirY * deltaTime * Swallow_Game.cfg.hunters->speed * 5.0f;
+
+		bool bounced = false;
+		if (Swallow_Game.hunters[i].X <= 1) { //odbicie boczne lewe
+			bounced = true;
+			Swallow_Game.hunters[i].dirX *= -1;
+		}
+		else if (Swallow_Game.hunters[i].X >= Swallow_Game.cfg.mapWidth) { //odbicie boczne prawe
+			bounced = true;
+			Swallow_Game.hunters[i].dirX *= -1;
+		}
+		else if (Swallow_Game.hunters[i].Y <= 1) { //odbicie gorne
+			bounced = true;
+			Swallow_Game.hunters[i].dirY *= -1;
+		}
+		else if (Swallow_Game.hunters[i].Y >= Swallow_Game.cfg.mapHeight) { //odbicie dolne
+			bounced = true;
+			Swallow_Game.hunters[i].dirY *= -1;
+		}
+		if (bounced) {
+			Swallow_Game.hunters[i].remaining_bounces--;
+			if (Swallow_Game.hunters[i].remaining_bounces == 0) {
+				Swallow_Game.hunters[i].setToRespawn = true;
+				Swallow_Game.current_hunters_amount--;
+			}
+		}
+	}
+
+}
+void CreateHunter() {
+	int elapsed_time = (int)(Swallow_Game.cfg.timeLimit - Swallow_Game.timer);
+	if (elapsed_time > (Swallow_Game.timer / 3) && elapsed_time < (2*Swallow_Game.timer/3)) {
+		Swallow_Game.dynamic_hunter_limit++;
+	}
+
+	if (Swallow_Game.dynamic_hunter_limit > Swallow_Game.cfg.max_hunters)
+		Swallow_Game.dynamic_hunter_limit = Swallow_Game.cfg.max_hunters;
+
+	if (Swallow_Game.current_hunters_amount >= Swallow_Game.dynamic_hunter_limit)
+		return;
+
+	int bonus_bounces = elapsed_time / 45;
+
+	for (int i = 0; i < Swallow_Game.cfg.max_hunters; i++) {
+		if (Swallow_Game.hunters[i].setToRespawn && Swallow_Game.current_hunters_amount < Swallow_Game.dynamic_hunter_limit) {
+
+			Swallow_Game.hunters[i].cfg = &Swallow_Game.cfg.hunters[rand() % Swallow_Game.cfg.hunterCfgCount];
+			Swallow_Game.hunters[i].border = (Border)(rand() % 4);
+
+			switch (Swallow_Game.hunters[i].border) {
+			case UPPER:
+				Swallow_Game.hunters[i].Y = 1;
+				Swallow_Game.hunters[i].X = (rand() % (Swallow_Game.cfg.mapWidth - Swallow_Game.hunters[i].cfg->shapeWidth)) + Swallow_Game.hunters[i].cfg->shapeWidth;
+				break;
+			case LOWER:
+				Swallow_Game.hunters[i].Y = Swallow_Game.cfg.mapHeight;
+				Swallow_Game.hunters[i].X = (rand() % (Swallow_Game.cfg.mapWidth - Swallow_Game.hunters[i].cfg->shapeWidth)) + Swallow_Game.hunters[i].cfg->shapeWidth;
+				break;
+			case b_LEFT:
+				Swallow_Game.hunters[i].Y = (rand() % (Swallow_Game.cfg.mapHeight - Swallow_Game.hunters[i].cfg->shapeHeight)) + Swallow_Game.hunters[i].cfg->shapeHeight;
+				Swallow_Game.hunters[i].X = 1;
+				break;
+			case b_RIGHT:
+				Swallow_Game.hunters[i].Y = (rand() % (Swallow_Game.cfg.mapHeight - Swallow_Game.hunters[i].cfg->shapeHeight)) + Swallow_Game.hunters[i].cfg->shapeHeight;
+				Swallow_Game.hunters[i].X = Swallow_Game.cfg.mapWidth;
+				break;
+			}
+
+			float dx = Swallow_Game.swallow.X - Swallow_Game.hunters[i].X;
+			float dy = Swallow_Game.swallow.Y - Swallow_Game.hunters[i].Y;
+			float length = sqrt(dx * dx + dy * dy);
+			if (length != 0) {
+				Swallow_Game.hunters[i].dirX = dx / length;
+				Swallow_Game.hunters[i].dirY = dy / length;
+			}
+			else {
+				Swallow_Game.hunters[i].dirX = 0;
+				Swallow_Game.hunters[i].dirY = 0;
+			}
+
+			Swallow_Game.hunters[i].remaining_bounces = Swallow_Game.hunters[i].cfg->bounces + bonus_bounces;
+
+			Swallow_Game.hunters[i].setToRespawn = false;
+			Swallow_Game.current_hunters_amount++;
 		}
 	}
 }
+bool DrawHunter(int x, int y) {
+	for (int i = 0; i < Swallow_Game.cfg.max_hunters; i++) {
+		if (Swallow_Game.hunters[i].setToRespawn) continue;
+		if (x >= Swallow_Game.hunters[i].X && x <= Swallow_Game.hunters[i].X + Swallow_Game.hunters[i].cfg->shapeWidth &&
+			y >= Swallow_Game.hunters[i].Y && y <= Swallow_Game.hunters[i].Y + Swallow_Game.hunters[i].cfg->shapeHeight) {
+			return true;
+		}
+	}
+	return false;
+}
+
 void CheckCollisionsWithStars() {
 for (int i = 0; i < Swallow_Game.cfg.max_stars; i++) {
 		if ((int)Swallow_Game.stars[i].X == (int)Swallow_Game.swallow.X && (int)Swallow_Game.stars[i].Y == (int)Swallow_Game.swallow.Y) {
@@ -166,27 +281,60 @@ void HandleInput() {
 }
 
 void CreateBoard() {
+	SetColor(7);
 	cout << '|';
 	for (int i = 0;i < Swallow_Game.cfg.mapWidth; i++) {
 		cout << '-';
 	}
-	cout << '|'<< endl;
+	cout << '|';
+	SetColor(11);
+	cout << "  Player: Swallow_01 | Level: " << Swallow_Game.level << endl;
+	SetColor(7);
 
 	for (int i = 1; i <= Swallow_Game.cfg.mapHeight; i++) {
 		cout << '|';
 		for(int j = 1; j <= Swallow_Game.cfg.mapWidth; j++) {
-			if (DrawSwallow(j, i))
+			if (DrawSwallow(j, i)) {
+				if (Swallow_Game.swallow.health > 50) SetColor(10);
+				else SetColor(12);
 				cout << 'S';
+			}
 			else if (DrawStars(j,i)) {
+				SetColor(14);
 				cout << '*';
+			}
+			else if (DrawHunter(j, i)) {
+				SetColor(12); 
+
+				bool found = false;
+				for (int k = 0; k < Swallow_Game.cfg.max_hunters; k++) {
+					if (Swallow_Game.hunters[k].setToRespawn) continue;
+
+					if (j >= Swallow_Game.hunters[k].X &&
+						j < Swallow_Game.hunters[k].X + Swallow_Game.hunters[k].cfg->shapeWidth &&
+						i >= Swallow_Game.hunters[k].Y &&
+						i < Swallow_Game.hunters[k].Y + Swallow_Game.hunters[k].cfg->shapeHeight)
+					{
+						if (Swallow_Game.hunters[k].remaining_bounces > 9)
+							cout << '#';
+						else
+							cout << Swallow_Game.hunters[k].remaining_bounces;
+
+						found = true;
+						break; 
+					}
+				}
+				if (!found) cout << '#';
 			}
 			else
 				cout << ' ';
 		}
+		SetColor(7);
 		cout << '|';
 		cout << endl;
 	}
 	for (int i = 0;i <= Swallow_Game.cfg.mapWidth+1; i++) cout << '-';
+	SetColor(11);
 	if((int)Swallow_Game.timer % 60>=10 && Swallow_Game.timer >= 60) cout  << endl << "time left: " << (int)Swallow_Game.timer/60 << ":" << (int)Swallow_Game.timer % 60 << endl;
 	else if ((int)Swallow_Game.timer % 60 < 10 && Swallow_Game.timer >= 60) cout << endl << "time left: " << (int)Swallow_Game.timer / 60 << ":0" << ((int)Swallow_Game.timer % 60)%10 << endl;
 	else if((int)Swallow_Game.timer < 60)cout << endl << "time left: " << (int)Swallow_Game.timer << " seconds" << "   " << endl;
@@ -194,18 +342,21 @@ void CreateBoard() {
 	}
 	cout << "current swallow speed: " << (int)Swallow_Game.swallow.speed << endl;
 	cout << "stars collected: " << Swallow_Game.swallow.star_count << "/" << Swallow_Game.cfg.starQuota << endl;
-	cout << "swallow hp: " << Swallow_Game.swallow.health;
+	cout << "swallow hp: " << Swallow_Game.swallow.health << " ";
 	
 }
 
 int UpdateTick(double duration) {
-	Swallow_Game.timer-= duration;
+	Swallow_Game.timer -= duration;
 	HandleInput();
 	CreateStars(duration);
+	CreateHunter();
 	CheckCollisionsWithStars();
+	CollisionsWithHunters();
 	UpdateStarsPosition(duration);
 	UpdateSwallowPosition();
-	if (Swallow_Game.timer < 0 || Swallow_Game.swallow.star_count == Swallow_Game.cfg.starQuota) {
+	UpdateHunterPosition(duration);
+	if (Swallow_Game.timer < 0 || Swallow_Game.swallow.star_count == Swallow_Game.cfg.starQuota || Swallow_Game.swallow.health <= 0) {
 		if (Swallow_Game.timer < 0) {
 			system("cls");
 			cout << "You lost! Time is up!" << endl;
@@ -215,6 +366,12 @@ int UpdateTick(double duration) {
 		else if (Swallow_Game.swallow.star_count == Swallow_Game.cfg.starQuota) {
 			system("cls");
 			cout << "You won! You collected " << Swallow_Game.cfg.starQuota << " stars!" << endl;
+			return 0;
+		}
+		else if (Swallow_Game.swallow.health <= 0) {
+			system("cls");
+			cout << "You Lost! You got hunted!" << endl;
+			cout << "You collected " << Swallow_Game.swallow.star_count << " stars!" << endl;
 			return 0;
 		}
 	}

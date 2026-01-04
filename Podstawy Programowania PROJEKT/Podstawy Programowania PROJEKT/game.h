@@ -10,13 +10,21 @@ struct HunterConfig
 	int bounces;
 	int damage;
 };
+enum Border {
+	UPPER,
+	LOWER,
+	b_LEFT,
+	b_RIGHT
+};
 struct Hunter {
 	float X;
 	float Y;
-	float deltaX;
-	float deltaY;
+	float dirX;
+	float dirY;
 	int remaining_bounces;
 	HunterConfig* cfg;
+	Border border;
+	bool setToRespawn;
 };
 struct GameConfig
 {
@@ -39,6 +47,7 @@ struct Star {
 	float speed;
 
 };
+
 enum Direction {
 	NULL_DIR,
 	LEFT,
@@ -50,7 +59,7 @@ struct Swallow {
 	float speed;
 	float X;
 	float Y;
-	int health = 100;
+	float health = 100;
 	int star_count = 0;
 	Direction dir;
 };
@@ -63,6 +72,8 @@ struct Game {
 	int current_stars_amount = 0;
 	Hunter* hunters;
 	int current_hunters_amount = 0;
+	int level = 1;
+	int dynamic_hunter_limit = 2;
 };
 int UpdateTick(double duration);
 void InitializeGame(GameConfig &cfg);

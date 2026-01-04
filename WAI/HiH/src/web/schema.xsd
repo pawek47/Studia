@@ -62,7 +62,8 @@
     <xs:element name="zdjecie" type="TypZdjecie"/>
 
     <xs:complexType name="TypDaneOsobowe">
-        <xs:group ref="GrupaDanychOsobowych"/> </xs:complexType>
+        <xs:group ref="GrupaDanychOsobowych"/>
+    </xs:complexType>
 
     <xs:complexType name="TypZdjecie">
         <xs:attribute name="url" type="xs:string" use="required"/>
