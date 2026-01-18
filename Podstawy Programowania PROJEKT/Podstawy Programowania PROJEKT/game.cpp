@@ -31,6 +31,7 @@ void InitializeGame(GameConfig& cfg) {
 	Swallow_Game.swallow.Y = (Swallow_Game.cfg.mapHeight - 1) / 2;
 	Swallow_Game.swallow.dir = NULL_DIR;
 	Swallow_Game.swallow.speed = 3.0f;
+<<<<<<< HEAD
 	Swallow_Game.hunters = (Hunter*)malloc(sizeof(Hunter) * cfg.max_hunters);
 	Swallow_Game.stars = (Star*)malloc(sizeof(Star)*cfg.max_stars);
 
@@ -58,6 +59,9 @@ void CollisionsWithHunters() {
 			Swallow_Game.current_hunters_amount--;
 		}
 	}
+=======
+	Swallow_Game.star->Y = 1;
+>>>>>>> d392ead0373cb6de9501d02e887100af6c32866d
 }
 void gotoXY(short x, short y)
 {
@@ -65,6 +69,7 @@ void gotoXY(short x, short y)
 	COORD pos = { x, y }; 
 	SetConsoleCursorPosition(hOut, pos);
 }
+<<<<<<< HEAD
 
 // tangens - y, ctg - x
 void UpdateHunterPosition(float deltaTime) {
@@ -95,6 +100,54 @@ void UpdateHunterPosition(float deltaTime) {
 				Swallow_Game.hunters[i].setToRespawn = true;
 				Swallow_Game.current_hunters_amount--;
 			}
+=======
+void CreateStars() {
+ 	Swallow_Game.star->X = rand() % ((int)(Swallow_Game.cfg.mapWidth - 2)) + 1;
+	Swallow_Game.star->speed = (rand() % 3 + 1) * 0.5f;
+	if(Swallow_Game.star->Y < Swallow_Game.cfg.mapHeight) Swallow_Game.star->Y+=Swallow_Game.star->speed*0.5f;
+}
+
+void DrawStars() {
+	gotoXY(1, 1);
+	CreateStars();
+	for (int i = 1; i < Swallow_Game.cfg.mapHeight-1; i++) {
+		for(int j=1; j< Swallow_Game.cfg.mapWidth-1; j++) {
+			if (j == (int)(Swallow_Game.star->X) && i == (int)(Swallow_Game.star->Y)) {
+				cout << '*';
+			}
+			else cout << ' ';
+		}
+		cout << endl;
+	}
+}
+void HandleInput() {
+	if (Swallow_Game.swallow.dir != NULL_DIR) {
+		switch (Swallow_Game.swallow.dir) {
+		case UP:
+			if (Swallow_Game.swallow.Y > 0) Swallow_Game.swallow.Y -= Swallow_Game.swallow.speed * 0.5f;
+			break;
+		case DOWN:
+			if (Swallow_Game.swallow.Y < Swallow_Game.cfg.mapHeight - 2) Swallow_Game.swallow.Y += Swallow_Game.swallow.speed * 0.5f;
+			break;
+		case LEFT:
+			if (Swallow_Game.swallow.X > 0) Swallow_Game.swallow.X -= Swallow_Game.swallow.speed * 0.5f;
+			break;
+		case RIGHT:
+			if (Swallow_Game.swallow.X < Swallow_Game.cfg.mapWidth - 2) Swallow_Game.swallow.X += Swallow_Game.swallow.speed * 0.5f;
+			break;
+>>>>>>> d392ead0373cb6de9501d02e887100af6c32866d
+		}
+		if ((int)Swallow_Game.swallow.X <= 0) {
+			Swallow_Game.swallow.X = 0;
+		}
+		if ((int)Swallow_Game.swallow.X >= Swallow_Game.cfg.mapWidth - 1) {
+			Swallow_Game.swallow.X = Swallow_Game.cfg.mapWidth - 2;
+		}
+		if((int)Swallow_Game.swallow.Y <= 0) {
+			Swallow_Game.swallow.Y = 0;
+		}
+		if ((int)Swallow_Game.swallow.Y >= Swallow_Game.cfg.mapHeight - 1) {
+			Swallow_Game.swallow.Y = Swallow_Game.cfg.mapHeight - 2;
 		}
 	}
 
@@ -286,6 +339,7 @@ void CreateBoard() {
 	for (int i = 0;i < Swallow_Game.cfg.mapWidth; i++) {
 		cout << '-';
 	}
+<<<<<<< HEAD
 	cout << '|';
 	SetColor(11);
 	cout << "  Player: Swallow_01 | Level: " << Swallow_Game.level << endl;
@@ -297,6 +351,13 @@ void CreateBoard() {
 			if (DrawSwallow(j, i)) {
 				if (Swallow_Game.swallow.health > 50) SetColor(10);
 				else SetColor(12);
+=======
+	cout << '|'<< endl;
+	for (int i = 0;i < Swallow_Game.cfg.mapHeight; i++) {
+		for(int j = 0; j < Swallow_Game.cfg.mapWidth; j++) {
+			if (j == Swallow_Game.cfg.mapWidth - 1 || j == 0) cout << '|';
+			if (i == (int)(Swallow_Game.swallow.Y ) && j == (int)(Swallow_Game.swallow.X)) {
+>>>>>>> d392ead0373cb6de9501d02e887100af6c32866d
 				cout << 'S';
 			}
 			else if (DrawStars(j,i)) {

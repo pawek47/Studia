@@ -68,12 +68,17 @@ struct Game {
 	double timer; //time in seconds
 	GameConfig cfg;
 	Swallow swallow;
+<<<<<<< HEAD
 	Star* stars;
 	int current_stars_amount = 0;
 	Hunter* hunters;
 	int current_hunters_amount = 0;
 	int level = 1;
 	int dynamic_hunter_limit = 2;
+=======
+	Star* star = new Star;
+	int star_count;
+>>>>>>> d392ead0373cb6de9501d02e887100af6c32866d
 };
 int UpdateTick(double duration);
 void InitializeGame(GameConfig &cfg);
