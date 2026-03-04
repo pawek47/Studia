@@ -13,14 +13,12 @@ extern "C" {
 #define SCREEN_WIDTH	640
 #define SCREEN_HEIGHT	480
 
-// --- STAŁE GRY ---
 #define PLAYER_SPEED    200.0
 #define PLAYER_DASH_SPEED 400.0
 #define ENEMY_SPEED     80.0
 #define FLOOR_Y         230
 #define DASH_TIME_WINDOW 0.3
 
-// --- FUNKCJE RYSOWANIA ---
 
 void DrawString(SDL_Surface* screen, int x, int y, const char* text, SDL_Surface* charset) {
     int px, py, c;
@@ -46,7 +44,6 @@ void DrawSurface(SDL_Surface* screen, SDL_Surface* sprite, int x, int y) {
     SDL_BlitSurface(sprite, NULL, screen, &dest);
 };
 
-// Funkcja do rysowania animacji (Sprite Sheet) Z ZABEZPIECZENIEM
 void DrawAnim(SDL_Surface* screen, SDL_Surface* sprite, int x, int y, int frameIndex, int frameW, int frameH) {
     SDL_Rect src, dest;
     int maxFrames = sprite->w / frameW;
@@ -93,7 +90,6 @@ void DrawRectangle(SDL_Surface* screen, int x, int y, int l, int k, Uint32 outli
         DrawLine(screen, x + 1, i, l - 2, 1, 0, fillColor);
 };
 
-// --- STRUKTURY DANYCH ---
 
 enum AppState { MENU, GAME, GAME_OVER, WIN, INPUT_NAME };
 
@@ -101,16 +97,14 @@ struct Enemy {
     double x, y;
     double w, h;
     int active;
-    int type; // 0 = Chaser, 1 = Charger
+    int type;
     int hp;
 
-    // Stany logiczne
     double stunTimer;
     int isAttacking;
     double attackTimer;
     double attackCooldown;
 
-    // Nowe stany animacji
     int isHurt;
     double hurtTimer;
     int isDying;
@@ -119,35 +113,29 @@ struct Enemy {
 
 struct Player {
     double x, y;
-    SDL_Surface* bmp; // Podstawowy sprite (walk/idle)
+    SDL_Surface* bmp; 
     int score;
 
-    // Atak
     int isAttacking;
     double attackTimer;
     int attackType;
 
-    // Ruch
     int direction;
     int hp;
     int maxHp;
     double hitCooldown;
 
-    // Nowe stany animacji
     int isHurt;
     double hurtAnimTimer;
 
-    // --- SYSTEM COMBO I MNOŻNIK ---
     int comboHits;
     int comboMultiplier;
     double comboWindow;
 
-    // --- INPUT BUFFER (Bufor wejściowy) ---
     int inputBuffer[5];
     double inputTimes[5];
     int inputCount;
 
-    // Dash variables
     int lastKey;
     double lastKeyTime;
     int isDashing;
@@ -172,7 +160,6 @@ struct HighScoreEntry {
     int score;
 };
 
-// --- LOGIKA GRY (Pomocnicze) ---
 
 void AddInput(Player* p, int key, double time) {
     for (int i = 0; i < 4; i++) {
@@ -190,7 +177,7 @@ int CheckComboSequence(Player* p, double currentTime) {
         p->inputBuffer[2] == SDLK_z) {
 
         if (currentTime - p->inputTimes[2] < tolerance) {
-            return 1; // Wykryto combo "Triple Z"
+            return 1;
         }
     }
     return 0;
@@ -199,7 +186,7 @@ int CheckComboSequence(Player* p, double currentTime) {
 int CheckCollision(double x1, double y1, double w1, double h1,
     double x2, double y2, double w2, double h2) {
     if (fabs(x1 - x2) > (w1 + w2) / 2) return 0;
-    if (fabs(y1 - y2) > 15) return 0; // Tolerancja głębi (Y)
+    if (fabs(y1 - y2) > 15) return 0; 
     return 1;
 }
 
@@ -244,7 +231,6 @@ int LoadLevel(GameState* game, const char* filename) {
             game->enemies[i].active = 1;
             game->enemies[i].hp = 50;
 
-            // Reset stanów
             game->enemies[i].stunTimer = 0;
             game->enemies[i].isAttacking = 0;
             game->enemies[i].attackTimer = 0;
@@ -267,7 +253,6 @@ void InitGame(GameState* game, SDL_Surface* playerSprite) {
     game->worldTime = 0;
     game->cameraX = 0;
 
-    // Reset Gracza
     game->player.x = 100;
     game->player.y = 350;
     game->player.bmp = playerSprite;
@@ -281,12 +266,10 @@ void InitGame(GameState* game, SDL_Surface* playerSprite) {
     game->player.isHurt = 0;
     game->player.hurtAnimTimer = 0;
 
-    // Dash Reset
     game->player.lastKey = -1;
     game->player.lastKeyTime = -10.0;
     game->player.isDashing = 0;
 
-    // Combo Reset
     game->player.comboHits = 0;
     game->player.comboMultiplier = 1;
     game->player.comboWindow = 0;
@@ -355,7 +338,6 @@ void DrawHighScores(SDL_Surface* screen, SDL_Surface* charset) {
     }
 }
 
-// --- MAIN ---
 #ifdef __cplusplus
 extern "C"
 #endif
@@ -390,12 +372,10 @@ int main(int argc, char** argv) {
     scrtex = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, SCREEN_WIDTH, SCREEN_HEIGHT);
     SDL_ShowCursor(SDL_DISABLE);
 
-    // --- WCZYTYWANIE ZASOBÓW ---
     charset = SDL_LoadBMP("./cs8x8.bmp");
     if (!charset) { printf("Error: cs8x8.bmp missing\n"); return 1; };
     SDL_SetColorKey(charset, true, 0x000000);
 
-    // 1. Kot (Gracz)
     SDL_Surface* playerWalk = SDL_LoadBMP("./cat.bmp");
     SDL_Surface* playerAttack = SDL_LoadBMP("./catAttackAnimation.bmp");
     SDL_Surface* playerHurt = SDL_LoadBMP("./catHurtAnimation.bmp");
@@ -407,7 +387,6 @@ int main(int argc, char** argv) {
 
     if (playerHurt) SDL_SetColorKey(playerHurt, true, 0x000000);
 
-    // 2. Szkielet (Wróg)
     SDL_Surface* enemyWalk = SDL_LoadBMP("./mon.bmp");
     SDL_Surface* enemyAttack = SDL_LoadBMP("./monAttackAnimation.bmp");
     SDL_Surface* enemyHurt = SDL_LoadBMP("./monHurtAnimation.bmp");
@@ -423,7 +402,6 @@ int main(int argc, char** argv) {
     if (enemyDeath) SDL_SetColorKey(enemyDeath, true, 0x000000);
 
 
-    // Kolory
     int czarny = SDL_MapRGB(screen->format, 0x00, 0x00, 0x00);
     int szary = SDL_MapRGB(screen->format, 0x40, 0x40, 0x40);
     int czerwonawy = SDL_MapRGB(screen->format, 0xFF, 0x33, 0x33);
@@ -431,7 +409,6 @@ int main(int argc, char** argv) {
     int szary_ciemny = SDL_MapRGB(screen->format, 0x30, 0x30, 0x30);
     int niebieski_niebo = SDL_MapRGB(screen->format, 0x50, 0x80, 0xFF);
 
-    // NOWE KOLORY DLA HUD
     int zolty = SDL_MapRGB(screen->format, 0xFF, 0xFF, 0x00);
     int bialy = SDL_MapRGB(screen->format, 0xFF, 0xFF, 0xFF);
 
@@ -440,27 +417,23 @@ int main(int argc, char** argv) {
     game.enemies = NULL;
     game.state = MENU;
 
-    // Zmienna trybu deweloperskiego
     int debugMode = 0;
 
     t1 = SDL_GetTicks();
     quit = 0;
 
-    // Pętla główna
     while (!quit) {
         t2 = SDL_GetTicks();
         delta = (t2 - t1) * 0.001;
         t1 = t2;
         game.worldTime += delta;
 
-        // --- UPDATE ---
         if (game.state == GAME) {
             game.stageTime += delta;
             if (game.player.hitCooldown > 0) game.player.hitCooldown -= delta;
             if (game.player.dashTimer > 0) game.player.dashTimer -= delta;
             else game.player.isDashing = 0;
 
-            // Timer bólu gracza
             if (game.player.isHurt) {
                 game.player.hurtAnimTimer -= delta;
                 if (game.player.hurtAnimTimer <= 0) {
@@ -468,7 +441,6 @@ int main(int argc, char** argv) {
                 }
             }
 
-            // Mnożnik
             if (game.player.comboWindow > 0) {
                 game.player.comboWindow -= delta;
             }
@@ -482,8 +454,6 @@ int main(int argc, char** argv) {
             else if (game.player.comboHits < 20) game.player.comboMultiplier = 3;
             else game.player.comboMultiplier = 5;
 
-            // --- RUCH GRACZA ---
-            // Gracz nie może się ruszać jak obrywa (lekki stun-lock)
             if (!game.player.isAttacking && !game.player.isHurt) {
                 const Uint8* state = SDL_GetKeyboardState(NULL);
                 double currentSpeed = (game.player.isDashing) ? PLAYER_DASH_SPEED : PLAYER_SPEED;
@@ -508,17 +478,15 @@ int main(int argc, char** argv) {
                 if (game.player.attackTimer <= 0) game.player.isAttacking = 0;
             }
 
-            // --- AI WROGÓW ---
             int activeEnemies = 0;
             for (int i = 0; i < game.enemyCount; i++) {
-                // Obsługa umierania
                 if (game.enemies[i].isDying) {
                     game.enemies[i].deathTimer -= delta;
                     if (game.enemies[i].deathTimer <= 0) {
                         game.enemies[i].isDying = 0;
-                        game.enemies[i].active = 0; // Teraz definitywnie usuwamy
+                        game.enemies[i].active = 0;
                     }
-                    continue; // Jeśli umiera, nie robi nic innego
+                    continue; 
                 }
 
                 if (!game.enemies[i].active) continue;
@@ -532,7 +500,6 @@ int main(int argc, char** argv) {
                 if (game.enemies[i].stunTimer > 0) game.enemies[i].stunTimer -= delta;
                 if (game.enemies[i].attackCooldown > 0) game.enemies[i].attackCooldown -= delta;
 
-                // AI działa tylko jak wróg nie obrywa i nie jest ogłuszony
                 if (!game.enemies[i].isHurt && game.enemies[i].stunTimer <= 0) {
 
                     if (game.enemies[i].isAttacking) {
@@ -569,7 +536,6 @@ int main(int argc, char** argv) {
                     }
                 }
 
-                // --- ATAK GRACZA VS WRÓG ---
                 if (game.player.isAttacking) {
                     double range = (game.player.attackType == 2) ? 45.0 : 25.0;
 
@@ -582,42 +548,36 @@ int main(int argc, char** argv) {
                     double attackX = game.player.x + (game.player.direction * range);
 
                     if (CheckCollision(attackX, game.player.y, range, 20, game.enemies[i].x, game.enemies[i].y, 30, 20)) {
-                        // Można trafić tylko jeśli wróg nie jest już w stanie śmierci
                         if (game.enemies[i].stunTimer <= 0 && !game.enemies[i].isDying) {
                             game.enemies[i].hp -= damage;
 
-                            // Efekt trafienia
                             game.enemies[i].stunTimer = (game.player.attackType == 2) ? 0.8 : 0.4;
                             game.enemies[i].isHurt = 1;
-                            game.enemies[i].hurtTimer = 0.3; // Krótka animacja bólu
-                            game.enemies[i].isAttacking = 0; // Przerwij atak wroga
+                            game.enemies[i].hurtTimer = 0.3; 
+                            game.enemies[i].isAttacking = 0;
 
                             game.player.comboHits++;
                             game.player.comboWindow = 2.0;
                             game.player.score += damage * game.player.comboMultiplier;
 
                             if (game.enemies[i].hp <= 0) {
-                                // Rozpocznij procedurę śmierci
                                 game.enemies[i].isDying = 1;
-                                game.enemies[i].deathTimer = 0.8; // Czas trwania animacji śmierci
+                                game.enemies[i].deathTimer = 0.8; 
                                 game.player.score += 100 * game.player.comboMultiplier;
                             }
                         }
                     }
                 }
 
-                // --- ATAK WROGA VS GRACZ ---
                 if (game.enemies[i].active && game.enemies[i].isAttacking && !game.enemies[i].isHurt && !game.enemies[i].isDying && game.player.hitCooldown <= 0) {
-                    // Moment zadania obrażeń (np. w połowie animacji)
                     if (game.enemies[i].attackTimer < 0.5 && game.enemies[i].attackTimer > 0.3) {
                         if (CheckCollision(game.player.x, game.player.y, 30, 20, game.enemies[i].x, game.enemies[i].y, 30, 20)) {
                             game.player.hp -= 10;
                             game.player.hitCooldown = 1.0;
 
-                            // Animacja bólu gracza
                             game.player.isHurt = 1;
                             game.player.hurtAnimTimer = 0.4;
-                            game.player.isAttacking = 0; // Przerwanie ataku
+                            game.player.isAttacking = 0;
 
                             game.player.comboHits = 0;
                             game.player.comboMultiplier = 1;
@@ -632,7 +592,6 @@ int main(int argc, char** argv) {
                 }
             }
 
-            // Warunek zwycięstwa (wszyscy martwi i brak aktywnych animacji śmierci)
             int anyDying = 0;
             for (int i = 0; i < game.enemyCount; i++) if (game.enemies[i].isDying) anyDying = 1;
 
@@ -642,7 +601,6 @@ int main(int argc, char** argv) {
             }
         }
 
-        // --- RYSOWANIE ---
         SDL_FillRect(screen, NULL, czarny);
 
         if (game.state == MENU) {
@@ -657,18 +615,15 @@ int main(int argc, char** argv) {
             DrawString(screen, SCREEN_WIDTH / 2 - 60, 280, "X - Silny Atak", charset);
             DrawString(screen, SCREEN_WIDTH / 2 - 60, 300, "F1 - Tryb Deweloperski", charset);
 
-            // --- WYMÓG 4: LISTA ZREALIZOWANYCH PUNKTÓW ---
             DrawString(screen, SCREEN_WIDTH / 2 - 80, 420, "Zrealizowano:", charset);
             DrawString(screen, SCREEN_WIDTH / 2 - 80, 435, "Podstawa + A, B, C, D, E, G, H", charset);
 
             DrawHighScores(screen, charset);
         }
         else if (game.state == GAME) {
-            // TŁO
             DrawRectangle(screen, 0, 0, SCREEN_WIDTH, FLOOR_Y, niebieski_niebo, niebieski_niebo);
             DrawRectangle(screen, 0, FLOOR_Y, SCREEN_WIDTH, SCREEN_HEIGHT - FLOOR_Y, szary, szary);
 
-            // Linie pomocnicze podłogi
             int gridSize = 100;
             int startGridX = ((int)game.cameraX / gridSize) * gridSize;
             for (int worldX = startGridX; worldX < startGridX + SCREEN_WIDTH + gridSize; worldX += gridSize) {
@@ -678,11 +633,9 @@ int main(int argc, char** argv) {
                 }
             }
 
-            // --- KOLOROWY HUD COMBO ---
             if (game.player.comboHits > 1) {
                 char comboText[32];
 
-                // Kolory zależne od combo
                 Uint32 barColor = bialy;
                 const char* praise = "GOOD!";
                 if (game.player.comboHits >= 5) { barColor = zolty; praise = "GREAT!"; }
@@ -698,7 +651,6 @@ int main(int argc, char** argv) {
                 DrawRectangle(screen, SCREEN_WIDTH / 2 - 25, 75, barWidth, 6, czarny, barColor);
             }
 
-            // --- RYSOWANIE WROGÓW ---
             for (int i = 0; i < game.enemyCount; i++) {
                 if (game.enemies[i].active || game.enemies[i].isDying) {
                     int drawX = (int)(game.enemies[i].x - game.cameraX);
@@ -740,10 +692,8 @@ int main(int argc, char** argv) {
                 }
             }
 
-            // --- RYSOWANIE GRACZA ---
             if (game.player.hitCooldown <= 0 || (int)(game.worldTime * 20) % 2 == 0) {
                 int drawX = (int)(game.player.x - game.cameraX);
-                // POPRAWKA: Usunieto "- 32", teraz postac bedzie stala nogami na ziemi
                 int drawY = (int)(game.player.y);
                 int frameW = 64;
                 int frameH = 64;
@@ -788,10 +738,8 @@ int main(int argc, char** argv) {
             sprintf(text, "TIME: %.1f", game.stageTime);
             DrawString(screen, 300, 10, text, charset);
 
-            // Info o wymaganiach na dole ekranu
             DrawString(screen, 10, SCREEN_HEIGHT - 15, "Wymagania: A,B,C,D,E,G,H + Debug(F1)", charset);
 
-            // --- TRYB DEWELOPERSKI (WYMÓG B.d) ---
             if (debugMode) {
                 DrawString(screen, 10, 380, "--- DEBUG MODE ---", charset);
                 char bufText[128];
@@ -818,21 +766,19 @@ int main(int argc, char** argv) {
         SDL_RenderCopy(renderer, scrtex, NULL, NULL);
         SDL_RenderPresent(renderer);
 
-        // --- OBSŁUGA KLAWISZY ---
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_QUIT) quit = 1;
             else if (event.type == SDL_KEYDOWN) {
                 int key = event.key.keysym.sym;
                 if (key == SDLK_ESCAPE) quit = 1;
 
-                // Przełączanie trybu debugowania
                 if (key == SDLK_F1) debugMode = !debugMode;
 
                 if (game.state == MENU) {
                     if (key == SDLK_n) InitGame(&game, playerWalk);
                 }
                 else if (game.state == GAME) {
-                    if (!game.player.isHurt) { // Nie można atakować/dashować jak się obrywa
+                    if (!game.player.isHurt) {
                         if (key == SDLK_z) {
                             AddInput(&game.player, key, game.worldTime);
                             if (!game.player.isAttacking) {
@@ -875,7 +821,6 @@ int main(int argc, char** argv) {
         }
     }
 
-    // Sprzątanie
     FreeGame(&game);
     if (playerWalk && playerWalk != charset) SDL_FreeSurface(playerWalk);
     if (playerAttack && playerAttack != charset) SDL_FreeSurface(playerAttack);
