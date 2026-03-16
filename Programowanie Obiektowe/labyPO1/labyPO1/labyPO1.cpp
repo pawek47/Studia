@@ -10,6 +10,6 @@ int main()
 	Prostokat p1(3, 4);
 	Prostokat p2(2, 4);
 	Prostokat p3(1, 4);
-	cout << t1.Zliczanie() << endl;
-	cout << p1.Zliczanie() << endl;	
+	std::cout << t1.Zliczanie() << endl;
+	std::cout << p1.Zliczanie() << endl;	
 }

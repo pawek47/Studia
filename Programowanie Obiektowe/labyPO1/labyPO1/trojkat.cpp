@@ -1,4 +1,3 @@
-#pragma once
 #include "trojkat.h"
 #include <iostream>
 using namespace std;
@@ -6,7 +5,7 @@ int Trojkat::count = 0;
 Trojkat::Trojkat(double a, double b, double c)
 	: a(a), b(b), c(c)
 {
-	cout << "**Konstruktor Trojkata(" << a << "," << b << "," << c << ")" << endl;
+	std::cout << "**Konstruktor Trojkata(" << a << "," << b << "," << c << ")" << endl;
 	++count;
 }
 double Trojkat::GetA() const {

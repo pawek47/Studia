@@ -1,4 +1,3 @@
-#pragma once
 #include "prostokat.h"
 #include <iostream> 
 using namespace std;
@@ -6,7 +5,7 @@ int Prostokat::count = 0;
 Prostokat::Prostokat(double a, double b)
 	: a(a), b(b)
 {
-	cout << "**Konstruktor Prostokata(" << a << "," << b << ")" << endl;
+	std::cout << "**Konstruktor Prostokata(" << a << "," << b << ")" << endl;
 	count++;
 }
 double Prostokat::GetA() const {
@@ -28,7 +27,7 @@ double Prostokat::Pole() const {
 	return a * b;
 }
 void Prostokat::Wypisz(std::ostream& out) const {
-	cout << "Prostok¹t: " << endl;
+	cout << "Prostokï¿½t: " << endl;
 	cout << Prostokat::a << " x " << Prostokat::b;
 }
 Prostokat::~Prostokat() {

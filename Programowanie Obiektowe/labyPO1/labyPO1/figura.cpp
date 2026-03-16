@@ -1,4 +1,3 @@
-#pragma once
 #include "figura.h"
 std::ostream& operator<<(std::ostream& os, const FiguraPlaska& figura)
 {
