@@ -16,6 +16,14 @@ add_executable(ProjektCpp World/main/main.cpp
         World/Organizms/Plants/milkweed/Milkweed.h
         World/Organizms/Plants/NightshadeBerries/NightshadeBerries.cpp
         World/Organizms/Plants/NightshadeBerries/NightshadeBerries.h
-        Test/Gracz.cpp
-        Test/Gracz.h
-        World/Organizms/Organizm/Organizm.h)
+        World/Organizms/Organizm/Organizm.h
+        World/Organizms/Plants/Guarana/Guarana.cpp
+        World/Organizms/Plants/Guarana/Guarana.h
+        World/Organizms/Plants/Grass/Grass.cpp
+        World/Organizms/Plants/Grass/Grass.h
+        World/Organizms/Animals/Wolf/Wolf.cpp
+        World/Organizms/Animals/Wolf/Wolf.h
+        World/Organizms/Animals/Turtle/Turtle.cpp
+        World/Organizms/Animals/Turtle/Turtle.h
+        World/Organizms/Animals/Fox/Fox.cpp
+        World/Organizms/Animals/Fox/Fox.h)

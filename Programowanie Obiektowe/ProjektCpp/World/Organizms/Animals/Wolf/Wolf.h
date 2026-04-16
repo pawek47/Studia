@@ -4,11 +4,14 @@
 
 #ifndef PROJEKTCPP_WOLF_H
 #define PROJEKTCPP_WOLF_H
-
-
-
-class Wolf {
-
+#include "../Animal/Animal.h"
+#include "../../../Organizms/Organizm/Organizm.h"
+class Organizm;
+class Wolf : public Animal{
+public:
+    Wolf(World* world);
+    void Draw() const override;
+    bool DidHeReturnAttack(Organizm* attacker) const override;
 };
 
 

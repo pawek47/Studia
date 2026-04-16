@@ -4,15 +4,21 @@
 
 #ifndef PROJEKTCPP_MLECZ_H
 #define PROJEKTCPP_MLECZ_H
-#include "../Plant/Plant.h"
+#include "../../Plants/Plant/Plant.h"
 
+
+
+class World;
+class Organizm;
 
 class Milkweed : public Plant{
 public:
-    Milkweed(World& world);
-    void Colision(Organizm* atakujacy) const override;
-    void Action() const override;
+    Milkweed(World* world, int x, int y);
+    Milkweed(World* world);
+    void Colision(Organizm* attacker) override;
+    void Action() override;
     void Draw() const override;
+
     enum Direction {
         UP,
         LEFT,

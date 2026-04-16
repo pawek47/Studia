@@ -9,7 +9,20 @@
 
 
 class Animal : public Organizm{
-
+protected:
+    enum Direction {
+        UP,
+        DOWN,
+        LEFT,
+        RIGHT
+    };
+public:
+    Animal();
+    void Colision(Organizm *attacker) override;
+    void Action() override;
+    bool DidHeReturnAttack(Organizm *attacker) const override {
+        return false;
+    };
 };
 
 

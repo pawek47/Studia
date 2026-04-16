@@ -3,3 +3,21 @@
 //
 
 #include "Guarana.h"
+#include <iostream>
+Guarana::Guarana(World* world) {
+    this->world = world;
+    this->strength = 0;
+    this->GenerateCoordinates(world, this);
+    world->CreateOrganizm(this);
+}
+void Guarana::Colision(Organizm* attacker) {
+    world->plansza[attacker->GetY()][attacker->GetX()] = nullptr;
+    attacker->SetX(this->GetX());
+    attacker->SetY(this->GetY());
+    attacker->IncreaseStrengh(3);
+    world->plansza[this->GetY()][this->GetX()] = attacker;
+    this->isDead= true;
+}
+void Guarana::Draw() const {
+    std::cout<<'U';
+}

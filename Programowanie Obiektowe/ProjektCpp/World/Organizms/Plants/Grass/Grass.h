@@ -4,11 +4,14 @@
 
 #ifndef PROJEKTCPP_GRASS_H
 #define PROJEKTCPP_GRASS_H
+#include "../../Plants/Plant/Plant.h"
 
 
-
-class Grass {
-
+class Grass : public Plant{
+public:
+    Grass(World* world);
+    void Draw() const override;
+    void Colision(Organizm* attacker) override;
 };
 
 

@@ -4,11 +4,15 @@
 
 #ifndef PROJEKTCPP_GUARANA_H
 #define PROJEKTCPP_GUARANA_H
+#include "../../Plants/Plant/Plant.h"
 
 
 
-class Guarana {
-
+class Guarana : public Plant{
+public:
+    Guarana(World* world);
+    void Draw() const override;
+    void Colision(Organizm* attacker) override;
 };
 
 

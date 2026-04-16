@@ -4,11 +4,14 @@
 
 #ifndef PROJEKTCPP_FOX_H
 #define PROJEKTCPP_FOX_H
+#include "../Animal/Animal.h"
 
 
-
-class Fox {
-
+class Fox : public Animal{
+public:
+    Fox(World *world);
+    void Action() override;
+    void Draw() const override;
 };
 
 

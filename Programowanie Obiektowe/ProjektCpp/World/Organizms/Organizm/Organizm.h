@@ -5,24 +5,30 @@
 #ifndef PROJEKTCPP_ORGANIZM_H
 #define PROJEKTCPP_ORGANIZM_H
 
-
+class World;
 class Organizm {
 protected:
     int strength;
     int initiative;
     int x,y;
+    int age;
     World* world;
 public:
-    virtual void Action() const=0;
+    virtual bool DidHeReturnAttack(Organizm* attacker) const = 0;
+    bool isDead = false;
+    virtual void Action()=0;
     virtual void Draw() const=0;
-    virtual void Colision(Organizm* attacker) const=0;
+    virtual void Colision(Organizm* attacker)=0;
+    int GetAge() const;
+    void SetAge(int newAge);
     int GetStrengh() const;
     int GetInitiative() const;
     int GetX() const;
     int GetY() const;
-    void SetStrengh(int x);
+    void IncreaseStrengh(int x);
     void SetX(int x);
     void SetY(int y);
+    void GenerateCoordinates(World* world, Organizm* org);
 };
 
 

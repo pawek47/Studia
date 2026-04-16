@@ -4,15 +4,15 @@
 
 #ifndef PROJEKTCPP_WILCZEJAGODY_H
 #define PROJEKTCPP_WILCZEJAGODY_H
-#include "../Plant/Plant.h"
+#include "../../Plants/Plant/Plant.h"
+
 
 
 class NightshadeBerries : public Plant{
 public:
-    NightshadeBerries();
-    void Action() const override;
+    NightshadeBerries(World* world);
     void Draw() const override;
-    void Colision(Organizm* ) const override;
+    void Colision(Organizm* attacker) override;
 };
 
 
