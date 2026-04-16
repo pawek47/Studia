@@ -1,26 +1,26 @@
 //
 // Created by Paweł Lipiak on 06/04/2026.
 //
-#include "../../Swiat/Swiat.h"
+#include "../../World/World.h"
 #ifndef PROJEKTCPP_ORGANIZM_H
 #define PROJEKTCPP_ORGANIZM_H
 
 
 class Organizm {
 protected:
-    int sila;
-    int inicjatywa;
-    int X,Y;
-    Swiat* swiat;
+    int strength;
+    int initiative;
+    int x,y;
+    World* world;
 public:
-    virtual void Akcja() const=0;
-    virtual void Rysuj() const=0;
-    virtual void Kolizja(Organizm* atakujacy) const=0;
-    int GetSila() const;
-    int GetInicjatywa() const;
+    virtual void Action() const=0;
+    virtual void Draw() const=0;
+    virtual void Colision(Organizm* attacker) const=0;
+    int GetStrengh() const;
+    int GetInitiative() const;
     int GetX() const;
     int GetY() const;
-    void SetSila(int x);
+    void SetStrengh(int x);
     void SetX(int x);
     void SetY(int y);
 };

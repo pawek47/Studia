@@ -4,24 +4,24 @@
 
 #include "Organizm.h"
 
-int Organizm::GetInicjatywa() const {
-    return inicjatywa;
+int Organizm::GetInitiative() const {
+    return initiative;
 }
 int Organizm::GetX() const {
-    return X;
+    return x;
 }
 int Organizm::GetY() const {
-    return X;
+    return y;
 }
 void Organizm::SetX(int i) {
-    X = i;
+    x = i;
 }
 void Organizm::SetY(int i) {
-    Y = i;
+    y = i;
 }
-int Organizm::GetSila() const {
-    return sila;
+int Organizm::GetStrengh() const {
+    return strength;
 }
-void Organizm::SetSila(int x) {
-    sila = x;
+void Organizm::SetStrengh(int x) {
+    strength = x;
 }

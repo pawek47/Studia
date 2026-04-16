@@ -7,9 +7,15 @@
 #include "../../Organizm/Organizm.h"
 
 
-class Roslina : public Organizm{
+class Plant : public Organizm{
 public:
-    Roslina();
+    Plant();
+    bool DidHeReturnAttack(Organizm *attacker) const override {
+        return false;
+    };
+    void Action() override {
+        age++;
+    };
 };
 
 

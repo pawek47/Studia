@@ -4,12 +4,15 @@
 
 #ifndef PROJEKTCPP_WILCZEJAGODY_H
 #define PROJEKTCPP_WILCZEJAGODY_H
-#include "../../Roslina.h"
+#include "../Plant/Plant.h"
 
 
-class WilczeJagody : public Roslina{
+class NightshadeBerries : public Plant{
 public:
-    WilczeJagody();
+    NightshadeBerries();
+    void Action() const override;
+    void Draw() const override;
+    void Colision(Organizm* ) const override;
 };
 
 

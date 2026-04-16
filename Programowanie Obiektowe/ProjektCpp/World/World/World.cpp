@@ -4,18 +4,36 @@
 #include <vector>
 using namespace std;
 
-Swiat::Swiat(int szerokosc, int wysokosc) {
-    for (int i = 0; i < szerokosc; i++) {
-        for (int j = 0; j < wysokosc; j++) {
+World::World(int szerokosc, int wysokosc) {
+    width = szerokosc;
+    height = wysokosc;
+}
+World::~World() {
+}
 
+void World::MakeTurn() {
+
+}
+
+void World::DrawWorld() const {
+    system("cls");
+    for (int y = 0; y <= height; y++) {
+        for (int x = 0; x <= width; x++) {
+            if (plansza[y][x] != nullptr) {
+                plansza[y][x]->Draw();
+            }
+            else if (plansza[y][x] == nullptr) {
+                cout<<" ";
+            }
+            else if (y == height || y==0) {
+                cout<<"-";
+            }
+            else if (x == width || x == 0) {
+                cout<<"|";
+            }
         }
     }
 }
-Swiat::~Swiat() {
-}
-
-void Swiat::WykonajTure() {
-}
-
-void Swiat::RysujSwiat() const {
+void World::CreateOrganizm(Organizm* org) const{
+    organizms.push_back(org);
 }
