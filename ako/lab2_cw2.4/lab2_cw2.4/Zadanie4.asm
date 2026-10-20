@@ -1,0 +1,91 @@
+; wczytywanie i wyœwietlanie tekstu wielkimi literami
+; (inne znaki siê nie zmieniaj¹)
+.686
+.model flat
+extern _ExitProcess@4 : PROC
+extern _MessageBoxA@16 : PROC
+extern __write : PROC ; (dwa znaki podkreœlenia)
+extern __read : PROC ; (dwa znaki podkreœlenia)
+public _main
+.data
+	tekst_pocz db 10, 'Proszê napisaæ jakiœ tekst '
+	db 'i nacisnac Enter', 10
+	koniec_t db ?
+	magazyn db 80 dup (?)
+	nowa_linia db 10
+	liczba_znakow dd ?
+	wynik db 'wynik'
+.code
+_main PROC
+										; wyœwietlenie tekstu informacyjnego
+										; liczba znaków tekstu
+ mov ecx,(OFFSET koniec_t) - (OFFSET tekst_pocz)
+ push ecx
+ push OFFSET tekst_pocz ; adres tekstu
+ push 1 ; nr urz¹dzenia (tu: ekran - nr 1)
+ call __write							; wyœwietlenie tekstu pocz¹tkowego
+ add esp, 12 ; usuniecie parametrów ze stosu
+										; czytanie wiersza z klawiatury
+ push 80								; maksymalna liczba znaków
+ push OFFSET magazyn
+ push 0									; nr urz¹dzenia (tu: klawiatura - nr 0)
+ call __read							; czytanie znaków z klawiatury
+ add esp, 12							; usuniecie parametrów ze stosu
+										; kody ASCII napisanego tekstu zosta³y wprowadzone
+										; do obszaru 'magazyn'
+										; funkcja read wpisuje do rejestru EAX liczbê
+										; wprowadzonych znaków
+ mov liczba_znakow, eax
+										; rejestr ECX pe³ni rolê licznika obiegów pêtli
+ mov ecx, eax
+ mov ebx, 0 ; indeks pocz¹tkowy
+ptl: mov dl, magazyn[ebx]				; pobranie kolejnego znaku
+ cmp dl, 0A5H ;'¹'
+  je sprawdz_aensz_zkropka
+ cmp dl, 0E4H ;'ñ'
+  je sprawdz_aensz_zkropka
+ cmp dl, 098H ;'œ'
+  je sprawdz_aensz_zkropka
+ cmp dl, 0BEH ;'¿'
+  je sprawdz_aensz_zkropka
+ cmp dl, 0A9H ; e
+  je sprawdz_aensz_zkropka
+ cmp dl, 0ABH; 'Ÿ'
+  je sprawdz_ziet
+ cmp dl, 0A2H; 'ó'
+   je sprawdz_o
+ cmp dl, 088H; '³'
+   je sprawdz_l
+ cmp dl, 086H ; c
+  je  zmien_c
+ cmp dl, 'a'
+  jb dalej								; skok, gdy znak nie wymaga zamiany
+ cmp dl, 'z'
+  ja dalej								; skok, gdy znak nie wymaga zamiany
+ sub dl, 20H
+  jmp zapisz
+ sprawdz_aensz_zkropka: sub dl, 1
+  jmp zapisz
+ sprawdz_o: add dl, 62
+  jmp zapisz
+ sprawdz_l: add dl, 21
+  jmp zapisz
+ sprawdz_ziet: sub dl, 30
+  jmp zapisz
+ zmien_c: add dl, 9
+  jmp zapisz
+ zapisz: mov magazyn[ebx], dl
+ dalej: inc ebx							; inkrementacja indeksu
+
+ loop ptl								; sterowanie pêtl¹
+ mov dl, 0
+ mov magazyn[ebx], dl
+ push 0
+ push OFFSET wynik
+ push OFFSET magazyn
+ push 0
+ call _MessageBoxA@16 ; wyœwietlenie przekszta³conego tekstu
+ push 0
+ call _ExitProcess@4 ; zakoñczenie programu
+_main ENDP
+END
