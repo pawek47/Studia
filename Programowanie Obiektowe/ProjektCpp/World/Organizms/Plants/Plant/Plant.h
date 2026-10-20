@@ -16,6 +16,9 @@ public:
     void Action() override {
         age++;
     };
+    bool IsHeAnimal() const override {
+        return false;
+    }
 };
 
 

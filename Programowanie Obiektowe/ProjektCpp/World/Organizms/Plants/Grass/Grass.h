@@ -12,6 +12,12 @@ public:
     Grass(World* world);
     void Draw() const override;
     void Colision(Organizm* attacker) override;
+    std::string GetNameWhenDead() const override {
+        return "Trawe";
+    }
+    std::string GetNameWhenWon() const override{
+        return "Trawa";
+    }
 };
 
 

@@ -11,7 +11,14 @@ Turtle::Turtle(World* world) {
     this->initiative = 1;
     world->CreateOrganizm(this);
 }
-
+Turtle::Turtle(World* world, int x, int y) {
+    this->world = world;
+    this->strength = 2;
+    this->initiative = 1;
+    this->SetX(x);
+    this->SetY(y);
+    world->CreateOrganizm(this);
+}
 void Turtle::Action() {
     age++;
     if (rand() % 4 == 0) {

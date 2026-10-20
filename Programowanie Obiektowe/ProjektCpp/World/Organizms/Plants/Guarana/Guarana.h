@@ -13,6 +13,12 @@ public:
     Guarana(World* world);
     void Draw() const override;
     void Colision(Organizm* attacker) override;
+    std::string GetNameWhenDead() const override {
+        return "Guarane";
+    }
+    std::string GetNameWhenWon() const override{
+        return "Guarana";
+    }
 };
 
 

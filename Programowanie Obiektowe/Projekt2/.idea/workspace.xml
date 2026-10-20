@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="47f4fc8e-bb76-4f8f-9742-171e148ed040" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../.idea/.name" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/Games/ccc.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/Games/swiat1.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Animal/Animal.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Animal/Animal.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Antelope/Antelope.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Antelope/Antelope.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Fox/Fox.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Fox/Fox.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Human/Human.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Human/Human.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Sheep/Sheep.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Sheep/Sheep.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Turtle/Turtle.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Turtle/Turtle.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Wolf/Wolf.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Animals/Wolf/Wolf.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Organizm/Organizm.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Organizm/Organizm.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Plants/Grass/Grass.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Plants/Grass/Grass.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Plants/Guarana/Guarana.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Plants/Guarana/Guarana.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Plants/Milkweed/Milkweed.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Plants/Milkweed/Milkweed.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Plants/NightshadeBerries/NightshadeBerries.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Plants/NightshadeBerries/NightshadeBerries.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Plants/Plant/Plant.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Plants/Plant/Plant.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Plants/SosnowskiHogweed/SosnowskiHogweed.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/Organizmy/Plants/SosnowskiHogweed/SosnowskiHogweed.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/main/Main.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/main/Main.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/main/MainFrame$1.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/main/MainFrame.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/main/MainFrame.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/world/World.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/world/World.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/world/WorldPanel$1.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/world/WorldPanel.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/world/world/WorldPanel.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../ProjektJava/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../ProjektJava/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../ProjektJava/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../ProjektJava/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../ProjektJava/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../ProjektJava/ProjektJava.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../ProjektJava/src/World/main/Main.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../SO/mails.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../SO/skrypt4.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../SystemyOperacyjne/MastermindGame/game_lib.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../SystemyOperacyjne/MastermindGame/mastermind.conf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../SystemyOperacyjne/MastermindGame/mastermind.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/Heap-sort/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/Heap-sort/.idea/.name" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/Heap-sort/.idea/Heap-sort.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/Heap-sort/.idea/editor.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/Heap-sort/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/Heap-sort/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/Heap-sort/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/Heap-sort/CMakeLists.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/Heap-sort/main.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/ProjectTreapHouse/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/ProjectTreapHouse/.idea/ProjectTreapHouse.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/ProjectTreapHouse/.idea/editor.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/ProjectTreapHouse/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/ProjectTreapHouse/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/ProjectTreapHouse/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/ProjectTreapHouse/CMakeLists.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/ProjectTreapHouse/main.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/cycles/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/cycles/.idea/cycles.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/cycles/.idea/editor.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/cycles/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/cycles/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/cycles/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/cycles/CMakeLists.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/cycles/main.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/untitled/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/untitled/.idea/editor.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/untitled/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/untitled/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/untitled/.idea/untitled.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/untitled/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/untitled/CMakeLists.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../aisd/untitled/main.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Animal/Animal.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Animal/Animal.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Animal/Animal.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Animal/Animal.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Antylope/Antylope.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Antylope/Antylope.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Antylope/Antylope.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Antylope/Antylope.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Fox/Fox.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Fox/Fox.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Fox/Fox.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Fox/Fox.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Human/Human.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Human/Human.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Human/Human.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Human/Human.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Sheep/Sheep.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Sheep/Sheep.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Sheep/Sheep.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Sheep/Sheep.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Turtle/Turtle.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Turtle/Turtle.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Turtle/Turtle.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Turtle/Turtle.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Wolf/Wolf.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Wolf/Wolf.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Wolf/Wolf.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Animals/Wolf/Wolf.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Organizm/Organizm.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Organizm/Organizm.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Grass/Grass.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Grass/Grass.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Grass/Grass.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Grass/Grass.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Guarana/Guarana.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Guarana/Guarana.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Guarana/Guarana.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Guarana/Guarana.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/NightshadeBerries/NightshadeBerries.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/NightshadeBerries/NightshadeBerries.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/NightshadeBerries/NightshadeBerries.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/NightshadeBerries/NightshadeBerries.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Plant/Plant.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Plant/Plant.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Sosnowski hogweed/SosnowskiHogweed.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Sosnowski hogweed/SosnowskiHogweed.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Sosnowski hogweed/SosnowskiHogweed.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/Sosnowski hogweed/SosnowskiHogweed.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/milkweed/Milkweed.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/milkweed/Milkweed.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/milkweed/Milkweed.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/Organizms/Plants/milkweed/Milkweed.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/World/World.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/World/World.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/World/World.h" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/World/World.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektCpp/World/main/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektCpp/World/main/main.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektJava/src/World/Organizmy/Animals/Animal/Animal.java" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektJava/src/World/Organizmy/Animals/Animal/Animal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektJava/src/World/Organizmy/Animals/Turtle/Turtle.java" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektJava/src/World/Organizmy/Animals/Turtle/Turtle.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektJava/src/World/Organizmy/Animals/Wolf/Wolf.java" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektJava/src/World/Organizmy/Animals/Wolf/Wolf.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektJava/src/World/Organizmy/Organizm/Organizm.java" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektJava/src/World/Organizmy/Organizm/Organizm.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ProjektJava/src/World/world/World.java" beforeDir="false" afterPath="$PROJECT_DIR$/../ProjektJava/src/World/world/World.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 1,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3EuE9wAFgTqMAz2pdftSOoINvUW" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.gatunki.executor": "Run",
+    "Python.main.executor": "Run",
+    "Python.swiat.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "/Users/pawel/Studia/Studia/Programowanie Obiektowe/Projekt2"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-c59985aa861c-c2ffad84badb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.24374.152" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="47f4fc8e-bb76-4f8f-9742-171e148ed040" name="Changes" comment="" />
+      <created>1781019906629</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1781019906629</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

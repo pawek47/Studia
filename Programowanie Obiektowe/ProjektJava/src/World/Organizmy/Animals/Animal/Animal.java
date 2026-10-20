@@ -1,4 +1,4 @@
-package World.Organizmy.Animals;
+package World.Organizmy.Animals.Animal;
 
 public class Animal {
 }

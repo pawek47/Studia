@@ -23,6 +23,10 @@ public:
     bool DidHeReturnAttack(Organizm *attacker) const override {
         return false;
     };
+    virtual Organizm* CreateOffSpring(int x, int y) = 0;
+    bool IsHeAnimal() const override {
+        return true;
+    }
 };
 
 

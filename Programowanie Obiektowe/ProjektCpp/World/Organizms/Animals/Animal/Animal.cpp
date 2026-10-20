@@ -3,21 +3,41 @@
 //
 #define adjustment 1
 #include "Animal.h"
+#include <typeinfo>
 Animal::Animal() {
     this->SetAge(0);
 }
 
 void Animal::Colision(Organizm *attacker) {
-    if (this->GetStrengh() > attacker->GetStrengh() || this->GetStrengh() == attacker->GetStrengh()) {
+    if (typeid(*this) == typeid(*attacker) && this->GetAge() >= 25 && attacker->GetAge() >= 25 ) {
+        int dx[] = {0, 0, -1, 1};
+        int dy[] = {-1, 1, 0, 0};
+        for (int i = 0; i < 4; i++) {
+            int nx = this->GetX() + dx[i];
+            int ny = this->GetY() + dy[i];
+            if (nx >= 1 && ny >= 1 && nx <= world->GetWidth() && ny <= world->GetHeight()) {
+                if (!world->CheckIfSomeonesHere(ny, nx)) {
+                    Organizm* baby = this->CreateOffSpring(nx,ny);
+                    world->logs.push_back(this->GetNameWhenWon() + " rozmnozyla sie!");
+                    return;
+                }
+            }
+        }
+        return;
+    }
+    if (typeid(*this) == typeid(*attacker)) {return;}
+    if (this->GetStrengh() > attacker->GetStrengh()) {
         attacker->isDead = true;
         world->plansza[attacker->GetY()][attacker->GetX()] = nullptr;
+        world->logs.push_back(this->GetNameWhenWon() + " pokonala " + attacker->GetNameWhenDead());
     }
-    else if (this->GetStrengh() < attacker->GetStrengh()) {
+    else if (this->GetStrengh() < attacker->GetStrengh() || this->GetStrengh() == attacker->GetStrengh()) {
         world->plansza[attacker->GetY()][attacker->GetX()] = nullptr;
         attacker->SetX(this->GetX());
         attacker->SetY(this->GetY());
         world->plansza[this->GetY()][this->GetX()] = attacker;
         this->isDead = true;
+        world->logs.push_back( attacker->GetNameWhenWon() + " pokonala " + this->GetNameWhenDead());
     }
 }
 

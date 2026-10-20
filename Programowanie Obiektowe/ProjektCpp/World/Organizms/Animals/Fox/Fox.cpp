@@ -10,9 +10,17 @@ Fox::Fox(World *world) {
     this->GenerateCoordinates(world, this);
     world->CreateOrganizm(this);
 }
-
+Fox::Fox(World *world, int x, int y) {
+    this->world = world;
+    this->initiative = 7;
+    this->strength = 3;
+    this->SetX(x);
+    this->SetY(y);
+    world->CreateOrganizm(this);
+}
 void Fox::Action() {
     age++;
+
     int newX = this->GetX();
     int newY = this->GetY();
     Direction d = (Direction)(rand() % 4);

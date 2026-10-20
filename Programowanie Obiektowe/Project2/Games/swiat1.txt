@@ -1,0 +1,26 @@
+20 20 0
+Wolf 3 12 0 9
+Wolf 8 4 0 9
+Sheep 18 5 0 4
+Sheep 2 11 0 4
+Sheep 11 15 0 4
+Fox 2 4 0 3
+Fox 16 7 0 3
+Fox 11 9 0 3
+Turtle 8 9 0 2
+Turtle 7 14 0 2
+Antelope 14 14 0 4
+Antelope 11 13 0 4
+Antelope 10 0 0 4
+Grass 1 2 0 0
+Grass 4 1 0 0
+Grass 15 7 0 0
+Grass 4 16 0 0
+Milkweed 4 8 0 0
+Milkweed 2 8 0 0
+Guarana 14 0 0 0
+Guarana 12 6 0 0
+NightshadeBerries 9 2 0 99
+SosnowskiHogweed 4 2 0 10
+SosnowskiHogweed 15 18 0 10
+Human 16 1 0 5 0 0 0 0 1

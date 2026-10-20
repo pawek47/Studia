@@ -1,21 +1,24 @@
 #ifndef PROJEKTCPP_SWIAT_H
 #define PROJEKTCPP_SWIAT_H
-
 #include <vector>
+class Human;
 class Organizm;
 class World {
 private:
+    int turn = 0;
+    Human* human = nullptr;
     int width;
     int height;
 public:
     void ActionOrder();
-    bool EndGame = false;
     int getch() const;
     void CreateOrganizm(Organizm *org);
     void HandleInput();
+    bool EndGame = false;
     bool CheckIfSomeonesHere(int y, int x) const;
     std::vector<std::vector<Organizm*>> plansza;
     std::vector<Organizm*> organizms;
+    std::vector<std::string> logs;
     World(int width, int height);
     ~World();
     int GetWidth() const {
@@ -25,6 +28,9 @@ public:
         return height;
     }
     void DrawWorld() const;
+    int GetTurn() const {
+        return turn;
+    }
 };
 
 #endif

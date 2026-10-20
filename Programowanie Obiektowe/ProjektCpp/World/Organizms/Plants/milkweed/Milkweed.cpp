@@ -24,30 +24,40 @@ void Milkweed::Colision(Organizm* attacker)  {
     attacker->SetY(this->GetY());
     world->plansza[this->GetY()][this->GetX()] = attacker;
     this->isDead= true;
+    world->logs.push_back(attacker->GetNameWhenWon() + " zjadl " + this->GetNameWhenDead());
 }
 void Milkweed::Draw() const {
     std::cout<<'M';
 }
 
 void Milkweed::Action(){
+    age++;
+    bool found = false;
+    if (age<5) return;
     for (int i = 0; i < 3; i++) {
-        if (rand() % 20 == 0) {
-            Direction d = (Direction)(rand() % 4);
-            int newX = x;
-            int newY = y;
-            switch (d) {
-                case UP:   newY++; break;
-                case DOWN: newY--; break;
-                case LEFT: newX--; break;
-                case RIGHT: newX++; break;
-            }
-            if (newX >= 0 + adjustment && newY >= 0 + adjustment && newX < world->GetWidth() + adjustment && newY < world->GetHeight() + adjustment) {
-                if (world->plansza[newY][newX] == nullptr) {
-                    Milkweed* NewPlant = new Milkweed(world, newX, newY);
-                    world->CreateOrganizm(NewPlant);
-                }
+        if (rand() % 20 != 0 ) continue;
+        std::string s = this->GetNameWhenWon() + " rozprzestrzenil sie!";
+        for (int j = 0; j < world->logs.size(); j++) {
+            if (world->logs[j] == s) {
+                found = true;
+                break;
             }
         }
-        this->SetAge(this->GetAge()+1);
+        if (!found) world->logs.push_back(s);
+        Direction d = (Direction)(rand() % 4);
+        int newX = x;
+        int newY = y;
+        switch (d) {
+            case UP:   newY++; break;
+            case DOWN: newY--; break;
+            case LEFT: newX--; break;
+            case RIGHT: newX++; break;
+        }
+        if (newX >= 0 + adjustment && newY >= 0 + adjustment && newX < world->GetWidth() + adjustment && newY < world->GetHeight() + adjustment) {
+            if (world->plansza[newY][newX] == nullptr) {
+                Milkweed* NewPlant = new Milkweed(world, newX, newY);
+                world->CreateOrganizm(NewPlant);
+            }
+        }
     }
 }

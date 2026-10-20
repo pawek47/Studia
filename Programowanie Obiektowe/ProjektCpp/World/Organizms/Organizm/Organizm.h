@@ -2,6 +2,7 @@
 // Created by Paweł Lipiak on 06/04/2026.
 //
 #include "../../World/World.h"
+
 #ifndef PROJEKTCPP_ORGANIZM_H
 #define PROJEKTCPP_ORGANIZM_H
 
@@ -15,6 +16,9 @@ protected:
     World* world;
 public:
     virtual bool DidHeReturnAttack(Organizm* attacker) const = 0;
+    virtual bool IsHeAnimal() const = 0;
+    virtual std::string GetNameWhenDead() const = 0;
+    virtual std::string GetNameWhenWon() const=0;
     bool isDead = false;
     virtual void Action()=0;
     virtual void Draw() const=0;
