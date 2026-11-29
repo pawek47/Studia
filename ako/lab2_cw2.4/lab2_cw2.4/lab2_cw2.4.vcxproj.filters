@@ -15,7 +15,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="Zadanie4.asm">
+    <MASM Include="ZadanieLab2.asm">
       <Filter>Pliki źródłowe</Filter>
     </MASM>
   </ItemGroup>
