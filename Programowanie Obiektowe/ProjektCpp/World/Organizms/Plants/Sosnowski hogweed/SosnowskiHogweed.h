@@ -4,11 +4,22 @@
 
 #ifndef PROJEKTCPP_SOSNOWSKIHOGWEED_H
 #define PROJEKTCPP_SOSNOWSKIHOGWEED_H
+#include "../Plant/Plant.h"
 
 
-
-class SosnowskiHogweed {
-
+class SosnowskiHogweed : public Plant{
+public:
+    SosnowskiHogweed(World *world);
+    SosnowskiHogweed(World* world, int x, int y);
+    void Draw() const override;
+    void Colision(Organizm *attacker) override;
+    void Action() override;
+    std::string GetNameWhenDead() const override {
+        return "Barszcz Sosnowskiego";
+    }
+    std::string GetNameWhenWon() const override{
+        return "Barszcz Sosnowskiego";
+    }
 };
 
 

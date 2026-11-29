@@ -11,6 +11,14 @@ Wolf::Wolf(World* world) {
     this->initiative = 5;
     world->CreateOrganizm(this);
 }
+Wolf::Wolf(World* world, int x, int y) {
+    this->world = world;
+    this->strength = 9;
+    this->initiative = 5;
+    this->SetX(x);
+    this->SetY(y);
+    world->CreateOrganizm(this);
+}
 void Wolf::Draw() const {
     std::cout<<'W';
 }

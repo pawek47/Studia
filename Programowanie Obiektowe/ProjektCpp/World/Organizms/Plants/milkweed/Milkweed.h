@@ -18,7 +18,12 @@ public:
     void Colision(Organizm* attacker) override;
     void Action() override;
     void Draw() const override;
-
+    std::string GetNameWhenDead() const override {
+        return "Mlecza";
+    }
+    std::string GetNameWhenWon() const override{
+        return "Mlecz";
+    }
     enum Direction {
         UP,
         LEFT,

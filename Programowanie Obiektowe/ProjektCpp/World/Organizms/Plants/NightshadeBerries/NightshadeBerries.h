@@ -13,6 +13,12 @@ public:
     NightshadeBerries(World* world);
     void Draw() const override;
     void Colision(Organizm* attacker) override;
+    std::string GetNameWhenDead() const override {
+        return "Wilcze Jagody";
+    }
+    std::string GetNameWhenWon() const override{
+        return "Wilcze Jagody";
+    }
 };
 
 

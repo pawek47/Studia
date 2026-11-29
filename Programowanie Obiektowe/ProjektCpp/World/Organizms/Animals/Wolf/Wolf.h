@@ -10,8 +10,16 @@ class Organizm;
 class Wolf : public Animal{
 public:
     Wolf(World* world);
+    Wolf(World* world, int x, int y);
     void Draw() const override;
     bool DidHeReturnAttack(Organizm* attacker) const override;
+    std::string GetNameWhenDead() const override {
+        return "Wilka";
+    }
+    Organizm* CreateOffSpring(int x, int y) override { return new Wolf(world, x, y); }
+    std::string GetNameWhenWon() const override{
+        return "Wilk";
+    }
 };
 
 

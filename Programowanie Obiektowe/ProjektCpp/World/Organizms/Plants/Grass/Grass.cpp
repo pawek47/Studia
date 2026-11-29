@@ -20,4 +20,5 @@ void Grass::Colision(Organizm *attacker) {
     attacker->SetY(this->GetY());
     world->plansza[this->GetY()][this->GetX()] = attacker;
     this->isDead = true;
+    world->logs.push_back(attacker->GetNameWhenWon() + " zjadl " + this->GetNameWhenDead());
 }

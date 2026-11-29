@@ -26,4 +26,12 @@ add_executable(ProjektCpp World/main/main.cpp
         World/Organizms/Animals/Turtle/Turtle.cpp
         World/Organizms/Animals/Turtle/Turtle.h
         World/Organizms/Animals/Fox/Fox.cpp
-        World/Organizms/Animals/Fox/Fox.h)
+        World/Organizms/Animals/Fox/Fox.h
+        World/Organizms/Animals/Sheep/Sheep.cpp
+        World/Organizms/Animals/Sheep/Sheep.h
+        World/Organizms/Animals/Antylope/Antylope.cpp
+        World/Organizms/Animals/Antylope/Antylope.h
+        World/Organizms/Animals/Human/Human.cpp
+        World/Organizms/Animals/Human/Human.h
+        "World/Organizms/Plants/Sosnowski hogweed/SosnowskiHogweed.cpp"
+        "World/Organizms/Plants/Sosnowski hogweed/SosnowskiHogweed.h")

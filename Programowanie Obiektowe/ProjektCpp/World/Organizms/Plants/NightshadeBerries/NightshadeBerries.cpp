@@ -20,4 +20,5 @@ void NightshadeBerries::Colision(Organizm* attacker) {
     this->isDead = true;
     world->plansza[this->GetY()][this->GetX()] = nullptr;
     world->plansza[attacker->GetY()][attacker->GetX()] = nullptr;
+    world->logs.push_back(attacker->GetNameWhenWon() + " zjadl " + this->GetNameWhenDead() + " przez co umiera!");
 }
