@@ -1,0 +1,14 @@
+USE GalerieSztuki;
+GO
+
+DROP TABLE IF EXISTS Faktury;
+DROP TABLE IF EXISTS Klienci;
+DROP TABLE IF EXISTS Eksponaty_wystawy;
+DROP TABLE IF EXISTS Wystawy;
+DROP TABLE IF EXISTS Przeglady_konserwatorskie;
+DROP TABLE IF EXISTS Dziela_sztuki;
+DROP TABLE IF EXISTS Pracownicy;
+DROP TABLE IF EXISTS Galerie;
+DROP TABLE IF EXISTS Artysta;
+DROP TABLE IF EXISTS Kategorie;
+GO
